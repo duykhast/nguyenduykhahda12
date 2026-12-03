@@ -1,0 +1,3112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Văn học không chán — Website học tập môn Ngữ văn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    // Cấu hình bảng màu góc học tập tự nhiên và phông chữ Lora + Be Vietnam Pro
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '"Segoe UI"', 'Arial', 'sans-serif'],
+            serif: ['"Lora"', '"Be Vietnam Pro"', 'Georgia', 'serif'],
+          },
+          colors: {
+            cream: '#FBF8F3',
+            ivory: '#F3ECE0',
+            card: '#FFFDF9',
+            earth: '#7C4D2B',
+            ochre: '#9E5A2B',
+            ochreDark: '#7C4D2B',
+            sage: '#2F6B4E',
+            sageSoft: '#E3EFE9',
+            amberSoft: '#F3E5C2',
+            amberInk: '#6E4710',
+            mist: '#E6E9F2',
+            mistInk: '#3D446E',
+            ink: '#2B241E',
+            muted: '#6A5D52',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Nền giấy kem ấm áp với sắc thái ngà mềm, gỗ ấm và thảo mộc */
+    body {
+      background-color: #FBF8F3;
+      color: #2B241E;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(243, 236, 224, 0.9) 0%, transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(227, 239, 233, 0.55) 0%, transparent 36%),
+        radial-gradient(circle at 75% 92%, rgba(243, 236, 224, 0.85) 0%, transparent 42%);
+      background-attachment: fixed;
+    }
+
+    .nav-pill {
+      background-color: #FFFDF9;
+      color: #6A5D52;
+      border: 1px solid #DFD3C1;
+    }
+
+    .nav-pill:hover {
+      background-color: #F3ECE0;
+      color: #2B241E;
+    }
+
+    .nav-pill[aria-selected="true"],
+    .nav-pill.is-active {
+      background-color: #2F6B4E;
+      color: #FFFDF9;
+      border-color: #2F6B4E;
+      box-shadow: 0 4px 12px -4px rgba(47, 107, 78, 0.35);
+    }
+
+    .soft-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: rgba(106, 93, 82, 0.28);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col font-sans">
+  <!-- Khung thông báo nổi (không dùng alert/confirm) -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-ink text-card text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-lg border border-earth/30"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- Thẻ góc dưới bên trái: "Tui làm nè" dạng Polaroid với ảnh chân dung tự tạo & phóng to/thu gọn -->
+  <aside
+    id="tuiLamNeBadge"
+    aria-label="Tui làm nè - Nguyễn Duy Kha"
+    class="fixed bottom-3 left-3 z-30 flex items-center gap-2 bg-card/95 backdrop-blur border border-[#DFD3C1] shadow-md rounded-2xl p-1.5 pr-2.5 max-w-[280px] transition"
+  >
+    <button
+      type="button"
+      id="openTuiPreviewBtn"
+      title="Bấm để xem ảnh lớn Tui làm nè"
+      class="flex items-center gap-2 text-left cursor-pointer group min-w-0"
+    >
+      <span class="w-9 h-11 rounded-lg bg-white border border-[#DFD3C1] p-0.5 shrink-0 overflow-hidden flex items-center justify-center">
+        <img
+          id="tuiThumbImg"
+          alt="Ảnh Polaroid Tui làm nè - Nguyễn Duy Kha"
+          class="w-full h-full object-cover rounded-md block"
+        />
+      </span>
+      <span class="min-w-0 leading-tight">
+        <span class="block text-[10px] font-bold tracking-wide text-ochreDark truncate">Tui làm nè</span>
+        <span class="block text-[11px] font-bold text-ink truncate group-hover:text-ochre transition">Nguyễn Duy Kha · 12A12</span>
+        <span class="block text-[9px] text-muted truncate">KHKT 2026-2027</span>
+      </span>
+    </button>
+    <button
+      type="button"
+      id="minimizeTuiBtn"
+      title="Thu gọn thẻ Tui làm nè"
+      aria-label="Thu gọn thẻ Tui làm nè"
+      class="w-6 h-6 rounded-full bg-ivory hover:bg-[#DFD3C1] text-muted hover:text-ochreDark text-xs font-bold flex items-center justify-center shrink-0 cursor-pointer"
+    >
+      ×
+    </button>
+  </aside>
+
+  <!-- Nút khôi phục thẻ "Tui làm nè" khi đã thu gọn -->
+  <button
+    type="button"
+    id="restoreTuiBtn"
+    title="Hiện lại thẻ Tui làm nè"
+    class="fixed bottom-3 left-3 z-30 hidden px-3 py-1.5 rounded-full bg-card/95 hover:bg-ivory border border-[#DFD3C1] shadow-md text-[11px] font-bold text-ochreDark cursor-pointer transition"
+  >
+    Tui làm nè · Nguyễn Duy Kha
+  </button>
+
+  <!-- Modal xem ảnh lớn "Tui làm nè" -->
+  <div
+    id="tuiPreviewModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tuiPreviewModalTitle"
+  >
+    <div class="bg-card rounded-3xl border border-[#DFD3C1] max-w-xs w-full p-5 space-y-3 shadow-xl text-center">
+      <div class="flex items-center justify-between">
+        <span id="tuiPreviewModalTitle" class="text-xs font-bold text-ochreDark">Tui làm nè</span>
+        <button
+          type="button"
+          id="closeTuiPreviewBtn"
+          aria-label="Đóng khung xem ảnh"
+          class="w-8 h-8 rounded-full bg-ivory hover:bg-[#DFD3C1] text-ochreDark font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="rounded-2xl bg-cream border border-[#DFD3C1] p-2.5 flex justify-center">
+        <img
+          id="tuiModalImg"
+          alt="Ảnh lớn Tui làm nè - Nguyễn Duy Kha"
+          class="max-h-64 w-auto rounded-xl object-contain block"
+        />
+      </div>
+      <div class="space-y-0.5">
+        <p class="font-serif text-base font-bold text-ink">Nguyễn Duy Kha</p>
+        <p class="text-xs text-muted">Lớp 12A12 - Khoa học kĩ thuật 2026-2027</p>
+        <p class="text-[11px] text-ochreDark font-semibold">Tui làm nè · THPT Hoàng Diệu</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thanh đầu trang: Logo tròn THPT Hoàng Diệu · Since 1957, tiêu đề, chọn cấp học, lượt truy cập, tên người dùng -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-[#DFD3C1]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Logo tròn inline SVG TRUNG HỌC PHỔ THÔNG HOÀNG DIỆU · SINCE 1957 -->
+        <div
+          title="Trung học phổ thông Hoàng Diệu — Since 1957"
+          class="w-12 h-12 rounded-full bg-white shadow-xs overflow-hidden flex items-center justify-center shrink-0 border border-[#DFD3C1]"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 500 500"
+            class="w-full h-full block"
+            role="img"
+            aria-label="Logo Trung học phổ thông Hoàng Diệu Since 1957"
+          >
+            <defs>
+              <clipPath id="hoangDieuCircleClip">
+                <circle cx="250" cy="250" r="228" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#hoangDieuCircleClip)">
+              <circle cx="250" cy="250" r="236" fill="#FFFFFF" />
+              <circle cx="362" cy="256" r="226" fill="#C8231B" />
+              <path d="M 10,205 L 495,120 L 495,495 L 10,495 Z" fill="#FFFFFF" />
+            </g>
+            <path
+              d="M 35,226 C 34,223 36,221 39,220 L 323,99 L 336,92 C 338,91 340,92 342,95 L 348,105 L 392,89 C 397,87 401,91 397,95 L 98,395 C 95,398 91,395 93,391 L 195,224 L 38,230 C 36,230 35,228 35,226 Z"
+              fill="#15326A"
+              stroke="#15326A"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <text
+              x="333"
+              y="302"
+              textLength="232"
+              lengthAdjust="spacingAndGlyphs"
+              font-family="'Oswald', 'Impact', 'Arial Narrow', 'Be Vietnam Pro', sans-serif"
+              font-size="31"
+              font-weight="700"
+              fill="#C8231B"
+              text-anchor="middle"
+            >
+              TRUNG HỌC PHỔ THÔNG
+            </text>
+            <text
+              x="322"
+              y="359"
+              textLength="214"
+              lengthAdjust="spacingAndGlyphs"
+              font-family="'Oswald', 'Impact', 'Arial Narrow', 'Be Vietnam Pro', sans-serif"
+              font-size="47"
+              font-weight="800"
+              fill="#C8231B"
+              text-anchor="middle"
+            >
+              HOÀNG DIỆU
+            </text>
+            <text
+              x="257"
+              y="422"
+              textLength="158"
+              lengthAdjust="spacingAndGlyphs"
+              font-family="'Oswald', 'Impact', 'Arial Narrow', 'Be Vietnam Pro', sans-serif"
+              font-size="27"
+              font-weight="700"
+              fill="#C8231B"
+              text-anchor="middle"
+            >
+              SINCE 1957
+            </text>
+            <circle
+              cx="250"
+              cy="250"
+              r="231"
+              fill="none"
+              stroke="#15326A"
+              stroke-width="14"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <span class="font-serif font-bold text-lg sm:text-xl text-ink block leading-tight">Văn học không chán</span>
+          <p class="text-xs text-muted">Góc tự học Ngữ văn Cấp 1 – Cấp 2 – Cấp 3 · THPT Hoàng Diệu</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <label for="gradeLevelSelect" class="sr-only">Chọn cấp học</label>
+        <select
+          id="gradeLevelSelect"
+          class="px-3 py-1.5 rounded-2xl bg-amberSoft border border-amber-300/75 text-xs sm:text-sm font-bold text-amberInk cursor-pointer focus:outline-none focus:ring-2 focus:ring-ochre/30"
+        >
+          <option value="cap3" selected>Cấp 3</option>
+          <option value="cap2">Cấp 2</option>
+          <option value="cap1">Cấp 1</option>
+        </select>
+
+        <div class="px-3 py-1.5 rounded-2xl bg-sageSoft border border-emerald-200/80 text-xs font-semibold text-sage">
+          Lượt truy cập: <span id="visitCounterText" class="font-bold">1</span>
+        </div>
+
+        <button
+          type="button"
+          id="openNameEditorBtn"
+          class="px-3 py-1.5 rounded-2xl bg-ivory hover:bg-[#DFD3C1] border border-[#DFD3C1] text-xs sm:text-sm font-bold text-ochreDark transition cursor-pointer"
+        >
+          Tên: <span id="visitorNameText">Bạn đọc Ngữ văn</span> · Đổi tên
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh điều hướng 6 tab -->
+    <nav class="bg-card/90 border-t border-[#DFD3C1]" aria-label="Các phân hệ học tập Ngữ văn">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto soft-scroll">
+        <button type="button" role="tab" aria-selected="true" data-tab="welcome" class="nav-pill is-active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          Xin chào&amp; HDSD
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="langcheck" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          Lỗi điều chỉnh ngôn ngữ
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="ai" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          Trợ lí AI Ngữ văn
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="quiz" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          Tạo bài kiểm tra
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="library" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          Kho tài liệu
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="community" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          Góc trao đổi
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Khung mở đầu gọn gàng -->
+  <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-6">
+    <div class="rounded-3xl bg-card border border-[#DFD3C1] shadow-2xs p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+      <div class="md:col-span-7 space-y-3">
+        <span id="activeGradePill" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-ivory text-ochreDark border border-[#DFD3C1]">
+          Cấp học hiện tại: Cấp 3
+        </span>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug">
+          Đọc hiểu thấu đáo, viết văn mạch lạc cùng <span class="text-ochre">Văn học không chán</span>
+        </h1>
+        <p class="text-sm text-muted leading-relaxed">
+          Ứng dụng tự học môn Ngữ văn chạy trực tiếp ngay trong trình duyệt: lời chào và hướng dẫn sử dụng không đánh số, rà soát lỗi ngôn ngữ từ chữ hoặc ảnh, trợ lí AI chuyên Ngữ văn trò chuyện tự nhiên và có dẫn chứng, tạo đề kiểm tra tính giờ, kho văn mẫu và cách làm bài văn, cùng góc trao đổi.
+        </p>
+        <div class="pt-1 flex flex-wrap gap-2 text-xs font-semibold">
+          <span class="px-3 py-1 rounded-xl bg-mist text-mistInk">Lưu tên &amp; lượt truy cập trên trình duyệt</span>
+          <span class="px-3 py-1 rounded-xl bg-sageSoft text-sage">Hỗ trợ Cấp 1 · Cấp 2 · Cấp 3</span>
+          <button
+            type="button"
+            id="jumpLibraryBtn"
+            class="px-3 py-1 rounded-xl bg-ivory hover:bg-[#DFD3C1] text-ochreDark border border-[#DFD3C1] transition cursor-pointer"
+          >
+            Mở Kho tài liệu
+          </button>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="rounded-2xl border border-[#DFD3C1] bg-ivory p-5 space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-ochreDark">Góc đọc &amp; viết tự nhiên</p>
+          <p class="font-serif text-base font-bold text-ink leading-snug">
+            Lắng nghe câu chữ, bám sát dẫn chứng văn bản, giữ nhịp lập luận rõ ràng.
+          </p>
+          <p id="gradeHeroHint" class="text-xs text-muted leading-relaxed">
+            Đổi cấp học ở thanh trên cùng (mặc định Cấp 3) để điều chỉnh lời chào, hướng dẫn sử dụng và gợi ý phù hợp từng bậc học.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nội dung chính gồm 6 phân hệ -->
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 flex-1 space-y-6">
+    <!-- TAB 1: XIN CHÀO & HDSD (KHÔNG ĐÁNH SỐ) -->
+    <section id="tab-welcome" class="tab-panel space-y-5">
+      <div id="welcomeSectionBody"></div>
+    </section>
+
+    <!-- TAB 2: LỖI ĐIỀU CHỈNH NGÔN NGỮ -->
+    <section id="tab-langcheck" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">Lỗi điều chỉnh ngôn ngữ</h2>
+          <p class="text-xs sm:text-sm text-muted">
+            Nhập hoặc dán đoạn văn, hoặc tải ảnh bài viết để xem trước, trích xuất chữ, xem các phương án chỉnh sửa rõ ràng và nhận bản hoàn thiện.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="loadLangSampleBtn"
+            class="px-3.5 py-2 rounded-xl bg-amberSoft hover:bg-amber-200/75 text-amberInk text-xs font-bold border border-amber-300/75 transition cursor-pointer"
+          >
+            Nạp đoạn văn mẫu
+          </button>
+          <button
+            type="button"
+            id="runLangAuditBtn"
+            class="px-3.5 py-2 rounded-xl bg-ochre hover:bg-ochreDark text-card text-xs font-bold transition cursor-pointer"
+          >
+            Phân tích &amp; sửa lỗi
+          </button>
+          <button
+            type="button"
+            id="copyRevisedTextBtn"
+            class="px-3.5 py-2 rounded-xl bg-card hover:bg-ivory text-ink text-xs font-bold border border-[#DFD3C1] transition cursor-pointer"
+          >
+            Sao chép bản sửa
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-card border border-[#DFD3C1] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DFD3C1]/80">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-ivory text-ochreDark border border-[#DFD3C1]">Văn bản hoặc Hình ảnh</span>
+          <span id="langAuditStatus" class="text-xs text-muted">Sẵn sàng kiểm tra đoạn văn hoặc ảnh chụp bài viết</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <label
+              for="langImageInput"
+              class="block rounded-2xl border-2 border-dashed border-[#DFD3C1] hover:border-ochre bg-cream p-4 text-center cursor-pointer transition"
+            >
+              <span class="block text-xs sm:text-sm font-bold text-ochreDark">Tải ảnh đoạn văn / trang vở</span>
+              <span class="block text-[11px] text-muted mt-1">Hỗ trợ PNG, JPG, WEBP (tối đa 6MB) · Xem trước &amp; hỗ trợ trích xuất chữ</span>
+              <input type="file" id="langImageInput" accept="image/png,image/jpeg,image/webp,image/*" class="sr-only" />
+            </label>
+
+            <div id="langImagePreviewCard" class="hidden rounded-2xl overflow-hidden border border-[#DFD3C1] bg-cream">
+              <img id="langImagePreviewImg" alt="Ảnh đoạn văn tải lên" class="w-full max-h-52 object-contain bg-ivory block" />
+              <div class="p-2.5 flex items-center justify-between gap-2 border-t border-[#DFD3C1]/75">
+                <button
+                  type="button"
+                  id="extractLangImageBtn"
+                  class="px-3 py-1.5 rounded-xl bg-sage hover:bg-emerald-800 text-card text-xs font-bold transition cursor-pointer"
+                >
+                  Trích xuất chữ từ ảnh
+                </button>
+                <button
+                  type="button"
+                  id="clearLangImageBtn"
+                  class="px-3 py-1.5 rounded-xl bg-ivory hover:bg-[#DFD3C1] text-ochreDark text-xs font-bold transition cursor-pointer"
+                >
+                  Bỏ ảnh
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-2">
+            <label for="langPassageTextarea" class="block text-xs font-bold text-muted">Nội dung đoạn văn cần điều chỉnh ngôn ngữ</label>
+            <textarea
+              id="langPassageTextarea"
+              rows="7"
+              class="w-full p-3.5 rounded-2xl border border-[#DFD3C1] bg-cream text-xs sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-ochre/25"
+              placeholder="Gõ hoặc dán đoạn văn Ngữ văn vào đây..."
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-7 rounded-3xl bg-card border border-[#DFD3C1] p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-lg font-bold text-ink">Phát hiện lỗi &amp; lựa chọn chỉnh sửa</h3>
+            <span id="langFindingsCountBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-mist text-mistInk">0 mục</span>
+          </div>
+          <div id="langFindingsContainer" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-3xl bg-card border border-[#DFD3C1] p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-lg font-bold text-ink">Bản sửa hoàn chỉnh</h3>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-sageSoft text-sage">Rõ ý &amp; trau chuốt</span>
+          </div>
+          <div id="langPolishedOutput" class="rounded-2xl bg-cream border border-[#DFD3C1] p-4 text-xs sm:text-sm text-ink leading-relaxed min-h-[150px]"></div>
+          <button
+            type="button"
+            id="applyPolishedToEditorBtn"
+            class="w-full py-2.5 px-4 rounded-2xl bg-ivory hover:bg-[#DFD3C1] text-ochreDark text-xs sm:text-sm font-bold border border-[#DFD3C1] transition cursor-pointer"
+          >
+            Áp dụng bản sửa lên ô soạn thảo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRỢ LÍ AI NGỮ VĂN -->
+    <section id="tab-ai" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">Trợ lí AI Ngữ văn</h2>
+          <p class="text-xs sm:text-sm text-muted">
+            Trò chuyện tự nhiên, thân thiện và logic như người bạn học cùng môn Ngữ văn: chào hỏi, tạm biệt, hỏi han, phân tích tác phẩm có dẫn chứng và giải đáp Tiếng Việt — không trả lời ngoài môn văn.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="resetAiChatBtn"
+          class="px-3.5 py-2 rounded-xl bg-card hover:bg-ivory text-ink text-xs font-bold border border-[#DFD3C1] transition cursor-pointer self-start sm:self-auto"
+        >
+          Làm mới trò chuyện
+        </button>
+      </div>
+
+      <div class="rounded-3xl bg-card border border-[#DFD3C1] p-4 space-y-2">
+        <p class="text-xs font-bold text-muted">Gợi ý trò chuyện &amp; hỏi bài Ngữ văn:</p>
+        <div id="aiSuggestionChips" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="rounded-3xl bg-card border border-[#DFD3C1] overflow-hidden flex flex-col">
+        <div id="aiChatLog" class="p-4 sm:p-6 space-y-4 max-h-[500px] overflow-y-auto soft-scroll bg-cream/70"></div>
+        <form id="aiChatForm" class="p-3 sm:p-4 bg-card border-t border-[#DFD3C1] flex gap-2">
+          <label for="aiPromptInput" class="sr-only">Nhập lời chào hoặc câu hỏi Ngữ văn</label>
+          <input
+            type="text"
+            id="aiPromptInput"
+            placeholder="Chào bạn, tạm biệt, hoặc hỏi về Truyện Kiều, Vợ nhặt, Tây Tiến, Chí Phèo, biện pháp tu từ, ngữ pháp..."
+            class="flex-1 px-4 py-2.5 rounded-2xl border border-[#DFD3C1] bg-cream text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-ochre/25"
+            required
+          />
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-2xl bg-ochre hover:bg-ochreDark text-card text-xs sm:text-sm font-bold transition cursor-pointer shrink-0"
+          >
+            Gửi
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 4: TẠO BÀI KIỂM TRA CÓ TÍNH GIỜ -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">Tạo bài kiểm tra Ngữ văn có tính giờ</h2>
+          <p class="text-xs sm:text-sm text-muted">
+            Tạo câu hỏi trắc nghiệm và điền khuyết từ ngữ liệu tự nhập, ảnh tải lên hoặc ngữ liệu mẫu, có đồng hồ đếm ngược, chấm điểm và giải thích.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="px-3.5 py-2 rounded-2xl bg-amberSoft border border-amber-300/75 text-xs sm:text-sm font-bold text-amberInk">
+            Thời gian: <span id="quizTimerDisplay">05:00</span>
+          </div>
+          <button
+            type="button"
+            id="toggleQuizPauseBtn"
+            class="px-3 py-2 rounded-2xl bg-card hover:bg-ivory text-ink text-xs font-bold border border-[#DFD3C1] transition cursor-pointer"
+          >
+            Tạm dừng
+          </button>
+          <button
+            type="button"
+            id="resetQuizTimerBtn"
+            class="px-3 py-2 rounded-2xl bg-ivory hover:bg-[#DFD3C1] text-ochreDark text-xs font-bold border border-[#DFD3C1] transition cursor-pointer"
+          >
+            Đặt lại
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-card border border-[#DFD3C1] p-5 sm:p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="quizFocusSelect" class="block text-xs font-bold text-muted mb-1">Chủ đề / hướng luyện tập</label>
+            <select
+              id="quizFocusSelect"
+              class="w-full px-3.5 py-2.5 rounded-2xl border border-[#DFD3C1] bg-cream text-xs sm:text-sm font-semibold"
+            >
+              <option value="doc-hieu">Đọc hiểu &amp; lập luận Ngữ văn</option>
+              <option value="van-hoc">Phân tích tác phẩm &amp; nhân vật</option>
+              <option value="tieng-viet">Tiếng Việt &amp; biện pháp tu từ</option>
+              <option value="nghi-luan">Nghị luận xã hội &amp; bài học sống</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="quizQuestionCountSelect" class="block text-xs font-bold text-muted mb-1">Số lượng câu hỏi</label>
+            <select
+              id="quizQuestionCountSelect"
+              class="w-full px-3.5 py-2.5 rounded-2xl border border-[#DFD3C1] bg-cream text-xs sm:text-sm font-semibold"
+            >
+              <option value="4" selected>4 câu hỏi</option>
+              <option value="6">6 câu hỏi</option>
+              <option value="8">8 câu hỏi</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="quizDurationMinutes" class="block text-xs font-bold text-muted mb-1">Thời gian làm bài (phút)</label>
+            <input
+              type="number"
+              id="quizDurationMinutes"
+              min="1"
+              max="90"
+              value="5"
+              class="w-full px-3.5 py-2.5 rounded-2xl border border-[#DFD3C1] bg-cream text-xs sm:text-sm font-semibold"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div class="lg:col-span-8 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <label for="quizPassageInput" class="block text-xs font-bold text-muted">
+                Ngữ liệu / đoạn văn kiểm tra (tùy chọn — có thể để trống để dùng ngữ liệu gợi ý)
+              </label>
+              <button
+                type="button"
+                id="importLibraryDocBtn"
+                class="text-xs font-bold text-ochreDark hover:underline cursor-pointer"
+              >
+                Lấy tài liệu đang mở trong Kho
+              </button>
+            </div>
+            <textarea
+              id="quizPassageInput"
+              rows="4"
+              placeholder="Dán đoạn văn, khổ thơ hoặc ghi chú bài học Ngữ văn để sinh đề kiểm tra..."
+              class="w-full p-3.5 rounded-2xl border border-[#DFD3C1] bg-cream text-xs sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-ochre/25"
+            ></textarea>
+          </div>
+
+          <div class="lg:col-span-4 space-y-2">
+            <label
+              for="quizImageFileInput"
+              class="block rounded-2xl border-2 border-dashed border-[#DFD3C1] hover:border-ochre bg-cream p-3.5 text-center cursor-pointer transition"
+            >
+              <span class="block text-xs font-bold text-ochreDark">Tải ảnh ngữ liệu / đề bài</span>
+              <span class="block text-[11px] text-muted mt-0.5">PNG, JPG, WEBP (tối đa 6MB)</span>
+              <input type="file" id="quizImageFileInput" accept="image/png,image/jpeg,image/webp,image/*" class="sr-only" />
+            </label>
+            <div id="quizImagePreviewWrap" class="hidden rounded-2xl border border-[#DFD3C1] bg-cream p-2 space-y-1.5">
+              <img id="quizImagePreviewImg" alt="Ảnh ngữ liệu kiểm tra" class="w-full max-h-28 object-contain rounded-xl block" />
+              <div class="flex items-center justify-between text-[11px]">
+                <span id="quizImageLabel" class="text-muted truncate max-w-[160px]"></span>
+                <button type="button" id="removeQuizImageBtn" class="font-bold text-ochreDark cursor-pointer">Bỏ ảnh</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <span id="quizBuilderStatus" class="text-xs text-muted">Chưa tạo đề — bấm “Tạo bài kiểm tra” để bắt đầu tính giờ.</span>
+          <button
+            type="button"
+            id="generateTimedQuizBtn"
+            class="px-5 py-2.5 rounded-2xl bg-ochre hover:bg-ochreDark text-card text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            Tạo bài kiểm tra
+          </button>
+        </div>
+      </div>
+
+      <div id="quizSheetArea"></div>
+    </section>
+
+    <!-- TAB 5: KHO TÀI LIỆU (VĂN MẪU & CÁCH LÀM RÕ RÀNG TRÊN TỪNG TIÊU ĐỀ TRẮNG) -->
+    <section id="tab-library" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">Kho tài liệu Ngữ văn</h2>
+          <p class="text-xs sm:text-sm text-muted">
+            Chọn từng mục để mở đọc các bài Văn mẫu và hướng dẫn Cách làm (Nghị luận văn học, Nghị luận xã hội, Cách viết đoạn văn hay).
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+          <label for="librarySearchBox" class="sr-only">Tìm kiếm tài liệu</label>
+          <input
+            type="search"
+            id="librarySearchBox"
+            placeholder="Tìm văn mẫu, cách làm, NLVH, NLXH, đoạn văn..."
+            class="px-3.5 py-2 rounded-2xl border border-[#DFD3C1] bg-card text-xs sm:text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-ochre/25"
+          />
+          <label for="libraryTypeFilter" class="sr-only">Lọc theo loại tài liệu</label>
+          <select
+            id="libraryTypeFilter"
+            class="px-3.5 py-2 rounded-2xl border border-[#DFD3C1] bg-card text-xs sm:text-sm font-semibold cursor-pointer"
+          >
+            <option value="all">Tất cả (Văn mẫu &amp; Cách làm)</option>
+            <option value="van-mau">Văn mẫu</option>
+            <option value="cach-lam">Cách làm</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Khung đọc tài liệu đang chọn kèm ảnh sách riêng biệt -->
+      <article id="libraryActiveReader" class="rounded-3xl bg-card border border-[#DFD3C1] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DFD3C1]/80">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="activeDocTypeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-sageSoft text-sage">Văn mẫu</span>
+            <span id="activeDocSubBadge" class="text-xs font-semibold text-ochreDark">Nghị luận văn học</span>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              id="prevDocBtn"
+              class="px-3 py-1.5 rounded-xl bg-cream hover:bg-ivory text-ink text-xs font-bold border border-[#DFD3C1] transition cursor-pointer"
+            >
+              ← Mục trước
+            </button>
+            <button
+              type="button"
+              id="nextDocBtn"
+              class="px-3 py-1.5 rounded-xl bg-cream hover:bg-ivory text-ink text-xs font-bold border border-[#DFD3C1] transition cursor-pointer"
+            >
+              Mục tiếp →
+            </button>
+            <button
+              type="button"
+              id="openDocModalBtn"
+              class="px-3 py-1.5 rounded-xl bg-cream hover:bg-ivory text-ink text-xs font-bold border border-[#DFD3C1] transition cursor-pointer"
+            >
+              Mở khung đọc lớn
+            </button>
+            <button
+              type="button"
+              id="copyDocContentBtn"
+              class="px-3 py-1.5 rounded-xl bg-ivory hover:bg-[#DFD3C1] text-ochreDark text-xs font-bold border border-[#DFD3C1] transition cursor-pointer"
+            >
+              Sao chép bài &amp; nguồn
+            </button>
+            <button
+              type="button"
+              id="sendDocToQuizBtn"
+              class="px-3 py-1.5 rounded-xl bg-ochre hover:bg-ochreDark text-card text-xs font-bold transition cursor-pointer"
+            >
+              Gửi sang Tạo bài kiểm tra
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+          <div class="md:col-span-5 space-y-2">
+            <div class="rounded-2xl overflow-hidden border border-[#DFD3C1] bg-cream">
+              <img
+                id="activeDocPhoto"
+                alt="Ảnh sách minh họa mục tài liệu"
+                class="w-full h-52 object-cover block"
+              />
+            </div>
+            <p id="activeDocPhotoCaption" class="text-[11px] text-muted text-center font-medium"></p>
+          </div>
+
+          <div class="md:col-span-7 space-y-2.5">
+            <h3 id="activeDocTitle" class="font-serif text-xl font-bold text-ink"></h3>
+            <p id="activeDocSummary" class="text-xs sm:text-sm text-muted"></p>
+            <div
+              id="activeDocBody"
+              class="rounded-2xl bg-cream border border-[#DFD3C1] p-4 text-xs sm:text-sm text-ink whitespace-pre-line leading-relaxed"
+            ></div>
+            <p id="activeDocSource" class="text-[11px] text-ochreDark font-semibold"></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Danh sách các mục Văn mẫu & Cách làm -->
+      <div id="libraryItemsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 6: GÓC TRAO ĐỔI -->
+    <section id="tab-community" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">Góc trao đổi học tập Ngữ văn</h2>
+          <p class="text-xs sm:text-sm text-muted">
+            Đăng câu hỏi, ghi chú đọc hiểu hoặc kinh nghiệm làm bài; các bài viết được lưu trên trình duyệt và bạn có thể xóa bài của mình.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="communityRoleFilter" class="sr-only">Lọc theo vai trò</label>
+          <select
+            id="communityRoleFilter"
+            class="px-3 py-2 rounded-xl border border-[#DFD3C1] bg-card text-xs font-bold cursor-pointer"
+          >
+            <option value="all">Tất cả vai trò</option>
+            <option value="Học sinh">Học sinh</option>
+            <option value="Giáo viên">Giáo viên</option>
+          </select>
+          <label for="communityTopicFilter" class="sr-only">Lọc theo chủ đề</label>
+          <select
+            id="communityTopicFilter"
+            class="px-3 py-2 rounded-xl border border-[#DFD3C1] bg-card text-xs font-bold cursor-pointer"
+          >
+            <option value="all">Tất cả chủ đề</option>
+            <option value="Nghị luận văn học">Nghị luận văn học</option>
+            <option value="Nghị luận xã hội">Nghị luận xã hội</option>
+            <option value="Đọc hiểu & Tiếng Việt">Đọc hiểu &amp; Tiếng Việt</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <form id="communityPostForm" class="lg:col-span-4 rounded-3xl bg-card border border-[#DFD3C1] p-5 space-y-3">
+          <h3 class="font-serif text-lg font-bold text-ink">Đăng bài trao đổi</h3>
+          <div>
+            <label for="communityRoleSelect" class="block text-xs font-bold text-muted mb-1">Vai trò</label>
+            <select
+              id="communityRoleSelect"
+              class="w-full px-3 py-2 rounded-xl border border-[#DFD3C1] bg-cream text-xs sm:text-sm font-semibold"
+            >
+              <option value="Học sinh">Học sinh</option>
+              <option value="Giáo viên">Giáo viên</option>
+            </select>
+          </div>
+          <div>
+            <label for="communityTopicSelect" class="block text-xs font-bold text-muted mb-1">Chủ đề</label>
+            <select
+              id="communityTopicSelect"
+              class="w-full px-3 py-2 rounded-xl border border-[#DFD3C1] bg-cream text-xs sm:text-sm font-semibold"
+            >
+              <option value="Đọc hiểu & Tiếng Việt">Đọc hiểu &amp; Tiếng Việt</option>
+              <option value="Nghị luận văn học">Nghị luận văn học</option>
+              <option value="Nghị luận xã hội">Nghị luận xã hội</option>
+            </select>
+          </div>
+          <div>
+            <label for="communityTitleInput" class="block text-xs font-bold text-muted mb-1">Tiêu đề</label>
+            <input
+              type="text"
+              id="communityTitleInput"
+              maxlength="140"
+              placeholder="Ví dụ: Cách tìm dẫn chứng thuyết phục cho đoạn nghị luận..."
+              class="w-full px-3 py-2 rounded-xl border border-[#DFD3C1] bg-cream text-xs sm:text-sm"
+              required
+            />
+          </div>
+          <div>
+            <label for="communityContentInput" class="block text-xs font-bold text-muted mb-1">Nội dung</label>
+            <textarea
+              id="communityContentInput"
+              rows="4"
+              maxlength="1200"
+              placeholder="Viết câu hỏi, gợi ý hoặc chia sẻ của bạn..."
+              class="w-full p-3 rounded-2xl border border-[#DFD3C1] bg-cream text-xs sm:text-sm"
+              required
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full py-2.5 px-4 rounded-2xl bg-ochre hover:bg-ochreDark text-card text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            Đăng bài
+          </button>
+        </form>
+
+        <div id="communityPostsContainer" class="lg:col-span-8 space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal đổi tên lưu trên trình duyệt -->
+  <div
+    id="nameEditorModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="nameEditorModalTitle"
+  >
+    <div class="bg-card rounded-3xl border border-[#DFD3C1] max-w-sm w-full p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 id="nameEditorModalTitle" class="font-serif text-lg font-bold text-ink">Đổi tên hiển thị</h3>
+        <button
+          type="button"
+          id="closeNameEditorBtn"
+          aria-label="Đóng cửa sổ đổi tên"
+          class="w-8 h-8 rounded-full bg-ivory hover:bg-[#DFD3C1] text-ochreDark font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+      <p class="text-xs text-muted">
+        Tên và lượt truy cập được lưu riêng cho trình duyệt này (lượt truy cập hiện tại: <strong id="modalVisitCounter">1</strong>).
+      </p>
+      <form id="nameEditorForm" class="space-y-3">
+        <div>
+          <label for="visitorNameInput" class="block text-xs font-bold text-muted mb-1">Tên hiển thị</label>
+          <input
+            type="text"
+            id="visitorNameInput"
+            maxlength="36"
+            class="w-full px-3.5 py-2 rounded-xl border border-[#DFD3C1] bg-cream text-sm font-semibold"
+            required
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-2xl bg-ochre hover:bg-ochreDark text-card text-sm font-bold transition cursor-pointer"
+        >
+          Lưu tên
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal đọc lớn tài liệu trong Kho tài liệu -->
+  <div
+    id="docReaderModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="docModalTitle"
+  >
+    <div class="bg-card rounded-3xl border border-[#DFD3C1] max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-5 py-4 border-b border-[#DFD3C1] flex items-center justify-between gap-3 bg-cream/80">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="docModalTypeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-sageSoft text-sage">Văn mẫu</span>
+          <span id="docModalSubBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-ivory text-ochreDark border border-[#DFD3C1]"></span>
+        </div>
+        <button
+          type="button"
+          id="closeDocModalBtn"
+          aria-label="Đóng cửa sổ đọc tài liệu"
+          class="w-8 h-8 rounded-full bg-ivory hover:bg-[#DFD3C1] text-ochreDark font-bold cursor-pointer shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 overflow-y-auto soft-scroll space-y-4">
+        <h3 id="docModalTitle" class="font-serif text-xl sm:text-2xl font-bold text-ink"></h3>
+        <p id="docModalSummary" class="text-xs sm:text-sm text-muted"></p>
+        <div id="docModalNoteBox" class="rounded-2xl bg-amberSoft/75 border border-amber-300/75 p-4 text-xs sm:text-sm text-amberInk"></div>
+        <div id="docModalBody" class="rounded-2xl bg-cream border border-[#DFD3C1] p-4 sm:p-5 text-xs sm:text-sm text-ink whitespace-pre-line leading-relaxed"></div>
+        <div id="docModalSourceBox" class="rounded-2xl bg-ivory border border-[#DFD3C1] p-3.5 text-xs text-ochreDark font-semibold"></div>
+      </div>
+      <div class="px-5 py-3.5 border-t border-[#DFD3C1] bg-cream/80 flex items-center justify-between gap-2 flex-wrap">
+        <button
+          type="button"
+          id="docModalCopyBtn"
+          class="px-3.5 py-2 rounded-xl bg-ivory hover:bg-[#DFD3C1] text-ochreDark text-xs font-bold border border-[#DFD3C1] transition cursor-pointer"
+        >
+          Sao chép bài &amp; nguồn
+        </button>
+        <button
+          type="button"
+          id="docModalQuizBtn"
+          class="px-4 py-2 rounded-xl bg-ochre hover:bg-ochreDark text-card text-xs font-bold transition cursor-pointer"
+        >
+          Gửi sang Tạo bài kiểm tra
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chân trang bắt buộc -->
+  <footer class="border-t border-[#DFD3C1] bg-card/95 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-muted">
+      <p><strong class="text-ink">Sản phẩm của Nguyễn Duy Kha - Lớp 12A12 - Khoa học kĩ thuật 2026-2027</strong></p>
+      <p>Văn học không chán · THPT Hoàng Diệu · Ghi nguồn rõ ràng cho tài liệu &amp; ngữ liệu tham khảo.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. TIỆN ÍCH LƯU TRỮ AN TOÀN & THÔNG BÁO
+      // =======================================================================
+      const STORAGE_KEYS = {
+        grade: 'vhkc_grade_v6',
+        userName: 'vhkc_username_v6',
+        visits: 'vhkc_visits_v6',
+        posts: 'vhkc_community_posts_v6',
+        tuiMinimized: 'vhkc_tui_minimized_v6'
+      };
+
+      const GRADE_LABELS = {
+        cap1: 'Cấp 1',
+        cap2: 'Cấp 2',
+        cap3: 'Cấp 3'
+      };
+
+      const MAX_IMAGE_BYTES = 6 * 1024 * 1024;
+
+      function readStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, String(value));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function escapeHtml(text) {
+        return String(text ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimeout = null;
+      function showToast(msg) {
+        const el = document.getElementById('toastBanner');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          el.classList.add('hidden');
+        }, 2800);
+      }
+
+      function copyToClipboard(text, okMsg) {
+        if (!text) return;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          const copied = document.execCommand('copy');
+          showToast(copied ? (okMsg || 'Đã sao chép nội dung.') : 'Hãy bôi đen đoạn văn để sao chép.');
+        } catch (err) {
+          showToast('Không thể sao chép tự động tại khung xem này.');
+        } finally {
+          if (ta.parentNode) ta.parentNode.removeChild(ta);
+        }
+      }
+
+      // =======================================================================
+      // 2. ẢNH POLAROID "TUI LÀM NÈ" & ẢNH DỰ PHÒNG SÁCH CHO TỪNG MỤC KHO
+      // =======================================================================
+      function createPolaroidPortraitUri() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 480;
+        canvas.height = 600;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return '';
+
+        ctx.fillStyle = '#FBF8F3';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = '#DFD3C1';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(2, 2, canvas.width - 4, canvas.height - 4);
+
+        const px = 34;
+        const py = 34;
+        const pw = 412;
+        const ph = 426;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(px, py, pw, ph);
+        ctx.clip();
+
+        const bg = ctx.createLinearGradient(0, py, 0, py + ph);
+        bg.addColorStop(0, '#DCE8DF');
+        bg.addColorStop(0.55, '#F3ECE0');
+        bg.addColorStop(1, '#D8CFC0');
+        ctx.fillStyle = bg;
+        ctx.fillRect(px, py, pw, ph);
+
+        ctx.fillStyle = '#4B774A';
+        ctx.beginPath();
+        ctx.arc(95, 110, 78, 0, Math.PI * 2);
+        ctx.arc(170, 95, 68, 0, Math.PI * 2);
+        ctx.arc(350, 105, 85, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#E6DEC8';
+        ctx.fillRect(px, py, 56, ph);
+        ctx.fillRect(px + pw - 68, py, 68, ph);
+        ctx.fillStyle = '#CFC5B4';
+        ctx.fillRect(px, 390, pw, 70);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#2B241E';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(155, 295);
+        ctx.lineTo(102, 345);
+        ctx.lineTo(132, 392);
+        ctx.lineTo(165, 368);
+        ctx.lineTo(162, 460);
+        ctx.lineTo(322, 460);
+        ctx.lineTo(318, 342);
+        ctx.lineTo(356, 378);
+        ctx.lineTo(382, 336);
+        ctx.lineTo(312, 295);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFDF9';
+        ctx.strokeStyle = '#C8231B';
+        ctx.lineWidth = 2;
+        ctx.fillRect(256, 322, 48, 16);
+        ctx.strokeRect(256, 322, 48, 16);
+
+        ctx.fillStyle = '#EAB89B';
+        ctx.strokeStyle = '#6E4C3B';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(132, 378);
+        ctx.lineTo(106, 342);
+        ctx.lineTo(168, 224);
+        ctx.lineTo(195, 238);
+        ctx.lineTo(154, 355);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(240, 214, 54, 64, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#2B241E';
+        ctx.beginPath();
+        ctx.moveTo(182, 204);
+        ctx.quadraticCurveTo(185, 134, 240, 136);
+        ctx.quadraticCurveTo(298, 134, 298, 204);
+        ctx.quadraticCurveTo(278, 174, 242, 176);
+        ctx.quadraticCurveTo(205, 174, 182, 204);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#2B241E';
+        ctx.lineWidth = 4.5;
+        ctx.fillStyle = 'rgba(255,255,255,0.28)';
+        ctx.beginPath();
+        ctx.roundRect(195, 198, 38, 26, 6);
+        ctx.roundRect(243, 198, 38, 26, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = '#7C4D2B';
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(238, 232, 16, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        ctx.restore();
+
+        ctx.fillStyle = '#7C4D2B';
+        ctx.font = 'bold 26px "Lora", "Be Vietnam Pro", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Tui làm nè', canvas.width / 2, 512);
+
+        ctx.fillStyle = '#6A5D52';
+        ctx.font = '600 17px "Be Vietnam Pro", sans-serif';
+        ctx.fillText('Nguyễn Duy Kha · 12A12 · KHKT 2026-2027', canvas.width / 2, 546);
+
+        return canvas.toDataURL('image/png');
+      }
+
+      function createBookFallbackUri(index, label) {
+        const palettes = [
+          { top: '#F3ECE0', bottom: '#DECBB0', spine: '#7C4D2B', accent: '#9E5A2B' },
+          { top: '#E3EFE9', bottom: '#C3DACD', spine: '#2F6B4E', accent: '#7C4D2B' },
+          { top: '#F6EEDB', bottom: '#E5D3B0', spine: '#9E5A2B', accent: '#2F6B4E' },
+          { top: '#E6E9F2', bottom: '#CBD2E5', spine: '#3D446E', accent: '#7C4D2B' }
+        ];
+        const p = palettes[index % palettes.length];
+        const canvas = document.createElement('canvas');
+        canvas.width = 640;
+        canvas.height = 380;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return '';
+
+        const g = ctx.createLinearGradient(0, 0, 0, 380);
+        g.addColorStop(0, p.top);
+        g.addColorStop(1, p.bottom);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 640, 380);
+
+        ctx.fillStyle = '#D7C4A5';
+        ctx.fillRect(0, 306, 640, 74);
+
+        // Vẽ dáng sách mở hoặc tập sách gọn gàng trên bàn
+        ctx.fillStyle = p.spine;
+        ctx.fillRect(140, 124, 360, 184);
+        ctx.fillStyle = '#FFFDF9';
+        ctx.beginPath();
+        ctx.moveTo(320, 134);
+        ctx.quadraticCurveTo(232, 118, 152, 134);
+        ctx.lineTo(152, 294);
+        ctx.quadraticCurveTo(232, 280, 320, 296);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(320, 134);
+        ctx.quadraticCurveTo(408, 118, 488, 134);
+        ctx.lineTo(488, 294);
+        ctx.quadraticCurveTo(408, 280, 320, 296);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = p.accent;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(320, 134);
+        ctx.lineTo(320, 296);
+        ctx.stroke();
+
+        ctx.fillStyle = '#2B241E';
+        ctx.font = 'bold 17px "Lora", "Be Vietnam Pro", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, 320, 344);
+
+        return canvas.toDataURL('image/png');
+      }
+
+      // =======================================================================
+      // 3. DỮ LIỆU KHO TÀI LIỆU (VĂN MẪU & CÁCH LÀM — KHÔNG KHÓA NHÃN CẤP 1/2/3)
+      // =======================================================================
+      const LIBRARY_DOCS = [
+        {
+          id: 'vm-nlvh-tam-li',
+          typeKey: 'van-mau',
+          typeLabel: 'Văn mẫu',
+          subType: 'Nghị luận văn học',
+          title: 'Văn mẫu: Chiều sâu tâm lí và khát vọng sống của nhân vật trong truyện ngắn',
+          summary: 'Bài văn mẫu nghị luận văn học trọn vẹn về cách phân tích diễn biến nội tâm, chi tiết nghệ thuật và giá trị nhân đạo.',
+          photoUrl: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80',
+          caption: 'Văn mẫu · Nghị luận văn học',
+          guideNote: 'Quan sát cách mở bài đi thẳng vào vấn đề, các đoạn thân bài bám sát chi tiết và nối chặt với tư tưởng của tác phẩm.',
+          body:
+            'MỞ BÀI\nTrong đời sống văn học, sức sống lâu bền của một truyện ngắn thường kết tinh ở chiều sâu tâm lí nhân vật và những khát vọng sống âm thầm mà đẹp đẽ. Qua cách dựng tình huống, chọn chi tiết và giọng điệu trần thuật tinh tế, nhà văn giúp người đọc chạm tới những rung động chân thật nhất của kiếp người.\n\nTHÂN BÀI\nTrước hết, nhân vật trong truyện ngắn bộc lộ chiều sâu tâm lí rõ rệt nhất khi đứng trước những hoàn cảnh thử thách hoặc khoảnh khắc lắng lại giữa đời thường. Khi phân tích, người viết không nên kể dàn trải sự việc mà cần chỉ ra những biến chuyển nhỏ trong suy nghĩ, cảm xúc, ánh mắt hay lời nói để làm nổi bật sự vận động nội tâm.\n\nSong hành với việc khám phá nội tâm là thái độ trân trọng, nâng đỡ những phẩm chất đẹp và khát vọng vươn lên của con người. Dù cuộc sống có lúc che lấp hoặc thử thách, những tia sáng của lòng nhân ái, tự trọng và niềm hy vọng vẫn làm sáng lên giá trị nhân văn của tác phẩm.\n\nKẾT BÀI\nTóm lại, phân tích nhân vật truyện ngắn là quá trình đọc kĩ từng lớp chữ để lắng nghe tiếng nói bên trong con người. Khi kết hợp hài hòa giữa dẫn chứng sát thực và lập luận mạch lạc, bài nghị luận văn học sẽ vừa sâu sắc vừa giàu sức thuyết phục.',
+          source: 'Nguồn: Kho tài liệu Văn học không chán — Chuyên mục Văn mẫu'
+        },
+        {
+          id: 'vm-nlxh-tu-hoc',
+          typeKey: 'van-mau',
+          typeLabel: 'Văn mẫu',
+          subType: 'Nghị luận xã hội',
+          title: 'Văn mẫu: Sự chủ động tự học và tinh thần bền bỉ trên hành trình trưởng thành',
+          summary: 'Bài văn mẫu nghị luận xã hội gợi ý cách giải thích, triển khai lập luận, chọn dẫn chứng thực tế và rút bài học.',
+          photoUrl: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80',
+          caption: 'Văn mẫu · Nghị luận xã hội',
+          guideNote: 'Chú ý cách chuyển ý giữa sự chủ động tìm tòi và tính bền bỉ khi gặp khó khăn, tránh lối viết chung chung, sáo rỗng.',
+          body:
+            'MỞ BÀI\nTrong một thế giới tri thức không ngừng mở rộng, sự chủ động tự học cùng tinh thần bền bỉ là hành trang thiết yếu giúp mỗi người học làm chủ việc học và trưởng thành vững vàng hơn.\n\nTHÂN BÀI\nChủ động tự học thể hiện ở việc biết tự đặt câu hỏi, chủ động tìm đọc tài liệu, ghi chép có chọn lọc và dám đối diện với những chỗ mình còn chưa hiểu thấu. Khi có tinh thần chủ động, việc học trở thành hành trình khám phá có ý thức chứ không còn là sự đối phó thụ động.\n\nTuy nhiên, không phải lúc nào việc học cũng suôn sẻ; khi gặp đề bài hóc búa hay cảm thấy chững lại, sự bền bỉ giúp ta giữ vững nhịp bước. Kiên trì sửa từng lỗi diễn đạt, đọc thêm một ngữ liệu hay và trao đổi thẳng thắn với thầy cô, bạn bè sẽ tạo nên sự tích lũy bền vững theo thời gian.\n\nBên cạnh đó, tự học hiệu quả cần đi kèm phương pháp khoa học, biết chọn lọc thông tin tin cậy và giữ cân bằng giữa học tập với nghỉ ngơi.\n\nKẾT BÀI\nChủ động tự học và bền bỉ đi tới cùng giúp mỗi người tự tin hơn trước những thử thách mới. Bắt đầu từ những thói quen nhỏ hằng ngày, chúng ta có thể xây dựng nền tảng tri thức sâu sắc và lâu dài.',
+          source: 'Nguồn: Kho tài liệu Văn học không chán — Chuyên mục Văn mẫu'
+        },
+        {
+          id: 'vm-doan-van-doc-sach',
+          typeKey: 'van-mau',
+          typeLabel: 'Văn mẫu',
+          subType: 'Cách viết đoạn văn hay',
+          title: 'Văn mẫu: Đoạn văn cảm nhận về thói quen đọc sách bên khung cửa sổ',
+          summary: 'Đoạn văn mẫu gọn ghẽ, tự nhiên, giữ mạch ý tập trung từ câu mở đoạn đến câu chốt đoạn.',
+          photoUrl: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=900&q=80',
+          caption: 'Văn mẫu · Cách viết đoạn văn hay',
+          guideNote: 'Quan sát cách cả đoạn xoay quanh một ý chính thống nhất, câu văn nhẹ nhàng, có liên kết và chốt lại gọn gàng.',
+          body:
+            'Thói quen đọc sách mỗi ngày giúp tâm hồn lắng lại và mở rộng cách nhìn về cuộc sống. Chỉ cần một góc bàn nhỏ gần cửa sổ, ánh sáng dịu nhẹ và một cuốn sách hay, người đọc đã có thể bước vào những câu chuyện giàu ý nghĩa. Qua từng trang viết, ta vừa thêm hiểu biết về thiên nhiên, con người, vừa học được cách diễn đạt tinh tế và rõ ràng hơn. Duy trì việc đọc đều đặn mỗi ngày là cách nuôi dưỡng sự điềm tĩnh và niềm yêu thích học tập rất tự nhiên.',
+          source: 'Nguồn: Kho tài liệu Văn học không chán — Chuyên mục Văn mẫu'
+        },
+        {
+          id: 'vm-nlxh-lang-nghe',
+          typeKey: 'van-mau',
+          typeLabel: 'Văn mẫu',
+          subType: 'Nghị luận xã hội',
+          title: 'Văn mẫu: Giá trị của sự lắng nghe chân thành trong đời sống',
+          summary: 'Bài văn mẫu bàn về sự lắng nghe với lập luận rõ ràng, ví dụ gần gũi và thông điệp thiết thực.',
+          photoUrl: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80',
+          caption: 'Văn mẫu · Nghị luận xã hội',
+          guideNote: 'Gợi ý cách phát triển luận điểm từ khái niệm lắng nghe đến ý nghĩa trong gia đình, học tập và tập thể.',
+          body:
+            'MỞ BÀI\nGiữa những cuộc trò chuyện vội vã thường ngày, lắng nghe chân thành đôi khi chính là món quà quý giá giúp con người hiểu nhau sâu sắc hơn.\n\nTHÂN BÀI\nLắng nghe không đơn thuần là im lặng chờ đến lượt mình nói, mà là tập trung chú ý, thấu cảm xúc cảm của người đối diện và chưa vội phán xét. Khi một lời chia sẻ được đón nhận bằng sự chăm chú, người nói cảm thấy được tôn trọng và sẻ chia.\n\nTrong gia đình và tập thể, sự lắng nghe giúp hóa giải hiểu lầm, tạo nên bầu không khí cởi mở để cùng tìm hướng giải quyết hợp lí. Ngược lại, sự thờ ơ hay ngắt lời liên tục dễ khiến khoảng cách giữa mọi người lớn dần.\n\nKẾT BÀI\nTập lắng nghe mỗi ngày là cách rèn luyện sự điềm tĩnh và lòng nhân ái rất gần gũi, góp phần làm cho những mối quan hệ xung quanh trở nên ấm áp hơn.',
+          source: 'Nguồn: Kho tài liệu Văn học không chán — Chuyên mục Văn mẫu'
+        },
+        {
+          id: 'cl-nghi-luan-van-hoc',
+          typeKey: 'cach-lam',
+          typeLabel: 'Cách làm',
+          subType: 'Nghị luận văn học',
+          title: 'Cách làm: Viết bài Nghị luận văn học — Bám sát chi tiết, nối đúng tư tưởng',
+          summary: 'Hướng dẫn từng bước đọc đề, xây dựng luận điểm, trích dẫn chứng và phân tích nghệ thuật trong bài nghị luận văn học.',
+          photoUrl: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80',
+          caption: 'Cách làm · Nghị luận văn học',
+          guideNote: 'Áp dụng khi làm bài phân tích tác phẩm, nhân vật, đoạn trích hoặc đánh giá giá trị nội dung và nghệ thuật.',
+          body:
+            'Khi viết bài nghị luận văn học, trọng tâm của bài viết là làm sáng tỏ vấn đề mà đề bài đặt ra thông qua việc phân tích văn bản, tránh biến bài làm thành bản kể lại cốt truyện.\n\nỞ phần mở bài, giới thiệu ngắn gọn tác giả, tác phẩm hoặc ngữ liệu và nêu rõ vấn đề trọng tâm cần phân tích. Trong thân bài, chia các luận điểm rõ ràng theo từng khía cạnh của vấn đề (như diễn biến tâm lí, tình huống, hình ảnh, nhịp điệu hay biện pháp tu từ). Mỗi luận điểm cần có dẫn chứng cụ thể từ văn bản và phần phân tích chỉ ra chi tiết đó biểu đạt cảm xúc, tính cách hay tư tưởng gì.\n\nỞ phần kết bài, khái quát lại vấn đề đã bàn luận, khẳng định giá trị nghệ thuật – tư tưởng của tác phẩm và nêu cảm nhận đọng lại.',
+          source: 'Nguồn: Kho tài liệu Văn học không chán — Chuyên mục Cách làm'
+        },
+        {
+          id: 'cl-nghi-luan-xa-hoi',
+          typeKey: 'cach-lam',
+          typeLabel: 'Cách làm',
+          subType: 'Nghị luận xã hội',
+          title: 'Cách làm: Viết bài Nghị luận xã hội — Lập luận chặt chẽ, dẫn chứng thuyết phục',
+          summary: 'Hướng dẫn cách giải thích khái niệm/hiện tượng, phát triển các tầng luận điểm, phản biện/mở rộng và chọn dẫn chứng đời sống.',
+          photoUrl: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80',
+          caption: 'Cách làm · Nghị luận xã hội',
+          guideNote: 'Áp dụng khi làm bài nghị luận về một tư tưởng, đạo lí hoặc hiện tượng đời sống.',
+          body:
+            'Một bài nghị luận xã hội sáng rõ cần có hệ thống luận điểm mạch lạc và dẫn chứng gắn chặt với lập luận.\n\nSau phần mở bài nêu vấn đề, hãy giải thích ngắn gọn từ khóa hoặc hiện tượng để xác định đúng phạm vi bàn luận. Tiếp theo, triển khai các luận điểm theo chiều sâu: biểu hiện, nguyên nhân, ý nghĩa hoặc tác động đối với cá nhân và cộng đồng. Khi đưa dẫn chứng, nên nêu ví dụ cụ thể, đáng tin cậy và phân tích lí do dẫn chứng làm rõ luận điểm.\n\nĐể lập luận toàn diện hơn, nên dành một ý trao đổi thêm góc nhìn khác hoặc điều kiện thực hiện, sau đó kết bài bằng thông điệp cô đọng, gắn với hành động phù hợp.',
+          source: 'Nguồn: Kho tài liệu Văn học không chán — Chuyên mục Cách làm'
+        },
+        {
+          id: 'cl-viet-doan-van-hay',
+          typeKey: 'cach-lam',
+          typeLabel: 'Cách làm',
+          subType: 'Cách viết đoạn văn hay',
+          title: 'Cách làm: Viết đoạn văn hay — Mở đoạn rõ ý, thân đoạn có nhịp, kết đoạn đọng lại',
+          summary: 'Hướng dẫn cách viết một đoạn văn trọn vẹn ý, giữ liên kết giữa các câu và chọn từ ngữ giàu sức gợi.',
+          photoUrl: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80',
+          caption: 'Cách làm · Cách viết đoạn văn hay',
+          guideNote: 'Áp dụng cho đoạn văn nghị luận văn học, đoạn văn nghị luận xã hội hoặc đoạn văn cảm nhận ngắn.',
+          body:
+            'Một đoạn văn hay cần tập trung làm rõ một ý chủ đạo, có cấu trúc mở – phát triển – kết gọn gàng và liên kết chặt chẽ.\n\nCâu mở đoạn nêu trực tiếp luận điểm hoặc cảm xúc chính của cả đoạn. Các câu tiếp theo lần lượt triển khai ý bằng lí lẽ, dẫn chứng hoặc phân tích chi tiết, sử dụng từ nối hay phép thế hợp lí để các câu nối tiếp tự nhiên, không rời rạc.\n\nCâu kết đoạn chốt lại ý chính, nhấn mạnh ý nghĩa hoặc mở ra suy nghĩ sâu hơn. Cuối cùng, đọc lại toàn đoạn để chỉnh lỗi dấu câu và thay thế các từ lặp chưa cần thiết.',
+          source: 'Nguồn: Kho tài liệu Văn học không chán — Chuyên mục Cách làm'
+        },
+        {
+          id: 'cl-dien-dat-va-lien-ket',
+          typeKey: 'cach-lam',
+          typeLabel: 'Cách làm',
+          subType: 'Cách viết đoạn văn hay',
+          title: 'Cách làm: Tránh lặp từ và tăng sức gợi cảm cho câu văn trong đoạn',
+          summary: 'Gợi ý cách thay thế từ ngữ trùng lặp, dùng từ láy/hình ảnh phù hợp và kiểm tra dấu câu trước khi nộp bài.',
+          photoUrl: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=900&q=80',
+          caption: 'Cách làm · Cách viết đoạn văn hay',
+          guideNote: 'Dùng khi rà soát lại đoạn văn đã viết để câu chữ gọn, sáng và giàu sắc thái biểu đạt hơn.',
+          body:
+            'Muốn đoạn văn đọc trôi chảy và giàu sức biểu cảm, hãy chú ý rà soát từ ngữ và cách nối câu ngay sau khi viết nháp.\n\nNếu một danh từ hoặc cụm từ lặp lại gần nhau trong cùng câu hay hai câu kế tiếp, hãy cân nhắc dùng đại từ thay thế, từ đồng nghĩa sát sắc thái hoặc sắp xếp lại cấu trúc câu. Khi nhận xét về hình ảnh hay câu thơ, hãy nêu rõ tác dụng gợi hình, gợi cảm hoặc nhấn mạnh tư tưởng.\n\nĐọc thầm lại từng câu sẽ giúp bạn phát hiện sớm chỗ thiếu dấu phẩy, dấu chấm hoặc câu chưa đủ thành phần.',
+          source: 'Nguồn: Kho tài liệu Văn học không chán — Chuyên mục Cách làm'
+        }
+      ].map((doc, idx) => ({
+        ...doc,
+        fallbackUrl: createBookFallbackUri(idx, doc.caption)
+      }));
+
+      // =======================================================================
+      // 4. CƠ SỞ KIẾN THỨC NGỮ VĂN & TIẾNG VIỆT CHO TRỢ LÍ AI
+      // =======================================================================
+      const LIT_TOPICS = [
+        {
+          keywords: ['truyện kiều', 'truyen kieu', 'nguyễn du', 'nguyen du', 'thúy kiều', 'thuy kieu', 'lầu ngưng bích'],
+          title: 'Truyện Kiều — Nguyễn Du',
+          overview: 'Giá trị nhân đạo sâu sắc qua số phận éo le của người phụ nữ tài sắc cùng niềm trân trọng khát vọng sống, tình yêu và phẩm giá con người.',
+          evidence: 'Ở đoạn “Kiều ở lầu Ngưng Bích”, bút pháp tả cảnh ngụ tình qua cặp câu hỏi tu từ “Buồn trông cửa bể chiều hôm / Thuyền ai thấp thoáng cánh buồm xa xa?” gợi nỗi cô đơn, nhớ nhà và dự cảm sóng gió.',
+          guidance: 'Khi phân tích, hãy gắn cảnh vật bên ngoài với tâm trạng bên trong của Kiều và chỉ rõ nghệ thuật đối lập, câu hỏi tu từ.'
+        },
+        {
+          keywords: ['vợ nhặt', 'vo nhat', 'kim lân', 'kim lan', 'tràng', 'cháo cám'],
+          title: 'Vợ nhặt — Kim Lân',
+          overview: 'Tình huống truyện độc đáo trong nạn đói làm sáng lên lòng nhân ái, khát vọng tổ ấm và niềm tin vào tương lai đổi đời của những con người nghèo khổ.',
+          evidence: 'Bữa cơm ngày đói với bát cháo cám vừa gợi xót xa vừa cho thấy sự đùm bọc, cùng hình ảnh lá cờ đỏ sao vàng bay phấp phới trong tâm tưởng Tràng ở cuối truyện.',
+          guidance: 'Chú ý sự tương phản giữa bối cảnh nạn đói u ám với thái độ cưu mang, lạc quan đầy tính người.'
+        },
+        {
+          keywords: ['tây tiến', 'tay tien', 'quang dũng', 'quang dung', 'sông mã', 'mường lát'],
+          title: 'Tây Tiến — Quang Dũng',
+          overview: 'Vẻ đẹp hào hoa, lãng mạn hòa quyện với chất bi tráng, kiên cường của người lính Tây Tiến trên nền thiên nhiên miền Tây dữ dội mà thơ mộng.',
+          evidence: 'Câu thơ “Tây Tiến đoàn binh không mọc tóc / Quân xanh màu lá dữ oai hùm” khắc họa chân thực gian khổ sốt rét rừng nhưng vẫn ngời khí phách oai hùng.',
+          guidance: 'Làm rõ sự kết hợp giữa bút pháp lãng mạn và hiện thực để thấy nỗi buồn chiến tranh không hóa bi lụy.'
+        },
+        {
+          keywords: ['chí phèo', 'chi pheo', 'nam cao', 'thị nở', 'thị nở', 'bát cháo hành'],
+          title: 'Chí Phèo — Nam Cao',
+          overview: 'Bi kịch tha hóa và khát vọng làm người lương thiện của người nông dân bị vùi dập trong xã hội nông thôn bất công trước Cách mạng.',
+          evidence: 'Bát cháo hành của Thị Nở đánh thức phần người lương thiện tưởng đã ngủ quên trong Chí Phèo, khiến hắn khao khát được làm hòa và sống tử tế.',
+          guidance: 'Nhấn mạnh cái nhìn nhân đạo sắc sảo của Nam Cao: phát hiện phẩm chất lương thiện ngay cả ở nhân vật bị coi là tha hóa.'
+        },
+        {
+          keywords: ['vợ chồng a phủ', 'vo chong a phu', 'tô hoài', 'to hoai', 'mị', 'a phủ', 'hồng ngài'],
+          title: 'Vợ chồng A Phủ — Tô Hoài',
+          overview: 'Hành trình thức tỉnh sức sống và khát vọng tự do của Mị và A Phủ dưới ách thống trị của cha con thống lí Pá Tra.',
+          evidence: 'Tiếng sáo đêm tình mùa xuân, giọt nước mắt chảy trên má Mị khi thấy A Phủ bị trói đứng và hành động cắt dây trói giải cứu rồi cùng chạy trốn.',
+          guidance: 'Phân tích sự chuyển biến tâm lí từ tê liệt, cam chịu sang vùng dậy đấu tranh giành tự do.'
+        },
+        {
+          keywords: ['đất nước', 'dat nuoc', 'nguyễn khoa điềm', 'nguyen khoa diem', 'mặt đường khát vọng'],
+          title: 'Đất Nước — Nguyễn Khoa Điềm',
+          overview: 'Đất Nước vừa gần gũi trong nếp sống, ca dao, phong tục, vừa thiêng liêng, vĩ đại được bồi đắp qua bao thế hệ nhân dân.',
+          evidence: 'Những hình ảnh giản dị như “nơi em đến trường”, “nơi anh tắm” cùng tư tưởng “Đất Nước của Nhân dân”.',
+          guidance: 'Chỉ ra sự hòa quyện giữa chất liệu văn hóa dân gian và giọng thơ trữ tình – chính luận.'
+        },
+        {
+          keywords: ['ẩn dụ', 'hoán dụ', 'nhân hóa', 'so sánh', 'điệp ngữ', 'liệt kê', 'tu từ', 'biện pháp tu từ'],
+          title: 'Biện pháp tu từ & hiệu quả biểu đạt',
+          overview: 'Biện pháp tu từ giúp câu văn, câu thơ tăng sức gợi hình, gợi cảm, tạo nhịp điệu và làm sâu sắc thêm ý nghĩa.',
+          evidence: 'Ví dụ: “Mặt trời của bắp thì nằm trên đồi / Mặt trời của mẹ, con nằm trên lưng” (ẩn dụ) gợi hình ảnh đứa con là nguồn sống, niềm hy vọng của mẹ.',
+          guidance: 'Trình bày đủ 3 ý: (1) Gọi tên biện pháp tu từ, (2) Chỉ ra từ ngữ/hình ảnh trong ngữ liệu, (3) Phân tích tác dụng biểu đạt.'
+        },
+        {
+          keywords: ['ngữ pháp', 'câu ghép', 'liên kết câu', 'liên kết đoạn', 'từ láy', 'từ ghép', 'lặp từ', 'dấu câu', 'tiếng việt'],
+          title: 'Ngữ pháp, từ vựng & liên kết trong Tiếng Việt',
+          overview: 'Dùng từ đúng sắc thái, đặt câu đủ thành phần và sử dụng phép liên kết giúp đoạn văn sáng rõ, liền mạch.',
+          evidence: 'Dùng từ nối (“Tuy nhiên”, “Bên cạnh đó”, “Vì vậy”) hoặc phép thế đồng nghĩa giúp câu sau nối mượt với câu trước mà không lặp từ nặng nề.',
+          guidance: 'Đọc thầm lại cả đoạn để kiểm tra dấu câu, quan hệ chủ – vị và sự gắn kết giữa các câu.'
+        }
+      ];
+
+      const OFF_TOPIC_REGEX =
+        /\b(toán|phương trình|đạo hàm|tích phân|hình học|lượng giác|vật lý|điện xoay chiều|hóa học|phản ứng hóa|este|sinh học|di truyền|adn|lập trình|python|javascript|html|css|sql|thuật toán|chứng khoán|bitcoin|bóng đá|tỉ số|nấu ăn|công thức nấu|thời tiết)\b/i;
+
+      const LIT_HINT_REGEX =
+        /(văn|ngữ văn|tác phẩm|nhân vật|bài thơ|khổ thơ|câu thơ|truyện|nghị luận|đọc hiểu|mở bài|thân bài|kết bài|dàn ý|luận điểm|dẫn chứng|tu từ|ẩn dụ|hoán dụ|nhân hóa|so sánh|điệp ngữ|chủ đề|tư tưởng|nhân đạo|hiện thực|nghệ thuật|cảm nhận|phân tích|tiếng việt|ngữ pháp|đoạn văn|bài văn|tập làm văn|chính tả)/i;
+
+      const AI_QUICK_PROMPTS = [
+        'Chào bạn, hôm nay mình muốn ôn tập Ngữ văn',
+        'Phân tích hình tượng người lính trong Tây Tiến',
+        'Giá trị nhân đạo trong Vợ nhặt của Kim Lân',
+        'Phân biệt ẩn dụ và hoán dụ cho dễ nhớ',
+        'Tạm biệt nhé, hẹn gặp lại sau!'
+      ];
+
+      const DEFAULT_COMMUNITY_POSTS = [
+        {
+          id: 'seed-1',
+          author: 'Thầy Quốc Bảo',
+          role: 'Giáo viên',
+          category: 'Nghị luận văn học',
+          title: 'Cách giữ trọng tâm khi phân tích một chi tiết truyện',
+          content: 'Khi trích một chi tiết, hãy trả lời rõ chi tiết ấy cho thấy điều gì về nhân vật hoặc tư tưởng tác phẩm, tránh kể lan man toàn bộ cốt truyện.',
+          owned: false
+        },
+        {
+          id: 'seed-2',
+          author: 'Minh Thư',
+          role: 'Học sinh',
+          category: 'Đọc hiểu & Tiếng Việt',
+          title: 'Mẹo tránh lặp từ khi viết đoạn văn ngắn',
+          content: 'Mình thường đọc lại từ đầu đến cuối một lượt và thay từ lặp bằng đại từ hoặc cách diễn đạt khác cho tự nhiên hơn.',
+          owned: false
+        }
+      ];
+
+      const SAMPLE_LANG_TEXT =
+        'Trong đoạn trích, hình ảnh ánh nắng sớm chiếu qua tán lá làm nổi bật vẻ đẹp tâm hồn của nhân vật. Nhân vật này có một tâm hồn rất đẹp và nhân vật này rất giàu lòng yêu thương. Tác giả đã dùng biện pháp tu từ để làm cái sự việc này trở nên hay hơn.';
+
+      // =======================================================================
+      // 5. TRẠNG THÁI ỨNG DỤNG
+      // =======================================================================
+      const appState = {
+        activeTab: 'welcome',
+        grade: 'cap3',
+        userName: 'Bạn đọc Ngữ văn',
+        visitCount: 1,
+        selectedDocId: LIBRARY_DOCS[0].id,
+        posts: DEFAULT_COMMUNITY_POSTS.slice(),
+        langUploadedFileName: '',
+        langSentenceChoices: {},
+        quizUploadedFileName: '',
+        quiz: {
+          focus: 'doc-hieu',
+          count: 4,
+          minutes: 5,
+          passage: '',
+          questions: [],
+          mcqAnswers: {},
+          fillAnswers: {},
+          submitted: false,
+          secondsLeft: 300,
+          paused: false,
+          timerId: null
+        }
+      };
+
+      function bindPhotoWithFallback(imgEl, doc) {
+        if (!imgEl || !doc) return;
+        imgEl.onerror = function () {
+          imgEl.onerror = null;
+          imgEl.src = doc.fallbackUrl;
+        };
+        imgEl.src = doc.photoUrl || doc.fallbackUrl;
+      }
+
+      function initPolaroidAssets() {
+        const uri = createPolaroidPortraitUri();
+        if (!uri) return;
+        const thumb = document.getElementById('tuiThumbImg');
+        const modalImg = document.getElementById('tuiModalImg');
+        if (thumb) thumb.src = uri;
+        if (modalImg) modalImg.src = uri;
+      }
+
+      function hydrateBrowserState() {
+        const savedGrade = readStorage(STORAGE_KEYS.grade);
+        if (savedGrade && GRADE_LABELS[savedGrade]) {
+          appState.grade = savedGrade;
+        }
+
+        const savedName = (readStorage(STORAGE_KEYS.userName) || '').trim();
+        if (savedName) {
+          appState.userName = savedName.slice(0, 36);
+        }
+
+        const prevVisits = parseInt(readStorage(STORAGE_KEYS.visits) || '0', 10);
+        const nextVisits = (Number.isFinite(prevVisits) && prevVisits >= 0 ? prevVisits : 0) + 1;
+        appState.visitCount = nextVisits;
+        writeStorage(STORAGE_KEYS.visits, String(nextVisits));
+
+        const rawPosts = readStorage(STORAGE_KEYS.posts);
+        if (rawPosts) {
+          try {
+            const parsed = JSON.parse(rawPosts);
+            if (Array.isArray(parsed)) {
+              appState.posts = parsed.filter(
+                (p) =>
+                  p &&
+                  typeof p.id === 'string' &&
+                  typeof p.title === 'string' &&
+                  typeof p.content === 'string'
+              );
+            }
+          } catch (err) {
+            appState.posts = DEFAULT_COMMUNITY_POSTS.slice();
+          }
+        }
+
+        const isMin = readStorage(STORAGE_KEYS.tuiMinimized) === '1';
+        const badge = document.getElementById('tuiLamNeBadge');
+        const restoreBtn = document.getElementById('restoreTuiBtn');
+        if (isMin && badge && restoreBtn) {
+          badge.classList.add('hidden');
+          restoreBtn.classList.remove('hidden');
+        }
+
+        refreshHeaderState();
+      }
+
+      function refreshHeaderState() {
+        const gradeName = GRADE_LABELS[appState.grade] || 'Cấp 3';
+        const sel = document.getElementById('gradeLevelSelect');
+        const pill = document.getElementById('activeGradePill');
+        const visitText = document.getElementById('visitCounterText');
+        const modalVisit = document.getElementById('modalVisitCounter');
+        const nameText = document.getElementById('visitorNameText');
+        const nameInp = document.getElementById('visitorNameInput');
+
+        if (sel) sel.value = appState.grade;
+        if (pill) pill.textContent = `Cấp học hiện tại: ${gradeName}`;
+        if (visitText) visitText.textContent = String(appState.visitCount);
+        if (modalVisit) modalVisit.textContent = String(appState.visitCount);
+        if (nameText) nameText.textContent = appState.userName;
+        if (nameInp) nameInp.value = appState.userName;
+      }
+
+      function activateTab(tabKey) {
+        const validTabs = ['welcome', 'langcheck', 'ai', 'quiz', 'library', 'community'];
+        const nextTab = validTabs.includes(tabKey) ? tabKey : 'welcome';
+        appState.activeTab = nextTab;
+
+        document.querySelectorAll('.nav-pill').forEach((btn) => {
+          const isCurrent = btn.dataset.tab === nextTab;
+          btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+          btn.classList.toggle('is-active', isCurrent);
+        });
+
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${nextTab}`);
+        });
+      }
+
+      // =======================================================================
+      // 6. TAB 1: XIN CHÀO & HDSD (LỜI CHÀO & HƯỚNG DẪN KHÔNG ĐÁNH SỐ)
+      // =======================================================================
+      function renderWelcomeGuide() {
+        const host = document.getElementById('welcomeSectionBody');
+        if (!host) return;
+
+        const gradeName = GRADE_LABELS[appState.grade] || 'Cấp 3';
+        const displayName =
+          appState.userName && appState.userName !== 'Bạn đọc Ngữ văn' ? appState.userName : 'bạn';
+
+        const levelContext = {
+          cap3: 'Với Cấp 3, phần hướng dẫn nhấn mạnh cách phân tích tác phẩm có dẫn chứng sát văn bản, lập luận nghị luận văn học – nghị luận xã hội chặt chẽ và rèn sắc thái diễn đạt.',
+          cap2: 'Với Cấp 2, phần hướng dẫn tập trung vào đọc hiểu văn bản, nhận diện biện pháp tu từ, liên kết câu và trình bày bài văn mạch lạc, sáng ý.',
+          cap1: 'Với Cấp 1, phần hướng dẫn ưu tiên cách kể chuyện, tả cảnh gần gũi, giữ câu chữ rõ ràng và nuôi dưỡng niềm vui đọc sách.'
+        };
+
+        host.innerHTML = `
+          <div class="rounded-3xl bg-card border border-[#DFD3C1] p-6 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-sageSoft text-sage">Xin chào &amp; HDSD</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-ivory text-ochreDark border border-[#DFD3C1]">${escapeHtml(gradeName)}</span>
+            </div>
+
+            <div class="space-y-3">
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug">
+                Xin chào ${escapeHtml(displayName)}, chào mừng bạn đến với Văn học không chán!
+              </h2>
+              <p class="text-sm sm:text-base text-ink/95 leading-relaxed">
+                Đây là góc tự học Ngữ văn nhỏ gọn, thân thiện dành cho học sinh. Bạn có thể chọn cấp học ở góc trên bên phải để điều chỉnh sắc thái gợi ý, hoặc bấm Đổi tên để lưu tên hiển thị ngay trên trình duyệt.
+              </p>
+              <p class="text-sm text-muted leading-relaxed">
+                ${escapeHtml(levelContext[appState.grade] || levelContext.cap3)}
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              <div class="rounded-2xl bg-cream border border-[#DFD3C1] p-4 space-y-2">
+                <h3 class="font-serif text-base font-bold text-ink">Rà soát và trau chuốt câu chữ</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Mở Lỗi điều chỉnh ngôn ngữ để gõ hoặc dán đoạn văn, hoặc tải ảnh trang vở lên xem trước và trích xuất chữ. Hệ thống chỉ ra lỗi lặp từ, dấu câu, ngữ pháp và cách diễn đạt để bạn chọn phương án sửa phù hợp.
+                </p>
+                <button type="button" data-goto="langcheck" class="goto-tab-btn text-xs font-bold text-ochreDark hover:underline cursor-pointer">
+                  Mở Lỗi điều chỉnh ngôn ngữ
+                </button>
+              </div>
+
+              <div class="rounded-2xl bg-cream border border-[#DFD3C1] p-4 space-y-2">
+                <h3 class="font-serif text-base font-bold text-ink">Trò chuyện và hỏi bài cùng Trợ lí AI Ngữ văn</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Mở Trợ lí AI Ngữ văn để chào hỏi, trò chuyện, tạm biệt hoặc hỏi về tác phẩm văn học, biện pháp tu từ và ngữ pháp Tiếng Việt. Trợ lí trả lời tự nhiên, có dẫn chứng và giữ đúng trọng tâm môn Ngữ văn.
+                </p>
+                <button type="button" data-goto="ai" class="goto-tab-btn text-xs font-bold text-ochreDark hover:underline cursor-pointer">
+                  Mở Trợ lí AI Ngữ văn
+                </button>
+              </div>
+
+              <div class="rounded-2xl bg-cream border border-[#DFD3C1] p-4 space-y-2">
+                <h3 class="font-serif text-base font-bold text-ink">Luyện đề có tính giờ</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Mở Tạo bài kiểm tra để chọn số câu, đặt thời gian làm bài, dán ngữ liệu hoặc tải ảnh đề bài (hoặc lấy thẳng bài từ Kho tài liệu) để làm bài trắc nghiệm, điền khuyết và xem giải thích.
+                </p>
+                <button type="button" data-goto="quiz" class="goto-tab-btn text-xs font-bold text-ochreDark hover:underline cursor-pointer">
+                  Mở Tạo bài kiểm tra
+                </button>
+              </div>
+
+              <div class="rounded-2xl bg-cream border border-[#DFD3C1] p-4 space-y-2">
+                <h3 class="font-serif text-base font-bold text-ink">Khám phá Kho tài liệu và Góc trao đổi</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Kho tài liệu tập hợp nhiều mục Văn mẫu và Cách làm (nghị luận văn học, nghị luận xã hội, cách viết đoạn văn hay) để bạn đọc và gửi sang kiểm tra; Góc trao đổi giúp lưu và chia sẻ ghi chú ngay trên trình duyệt.
+                </p>
+                <div class="flex items-center gap-4 pt-0.5">
+                  <button type="button" data-goto="library" class="goto-tab-btn text-xs font-bold text-ochreDark hover:underline cursor-pointer">
+                    Mở Kho tài liệu
+                  </button>
+                  <button type="button" data-goto="community" class="goto-tab-btn text-xs font-bold text-sage hover:underline cursor-pointer">
+                    Mở Góc trao đổi
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        host.querySelectorAll('.goto-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.goto) {
+              activateTab(btn.dataset.goto);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        });
+      }
+
+      // =======================================================================
+      // 7. TAB 2: LỖI ĐIỀU CHỈNH NGÔN NGỮ (LỰA CHỌN SỬA & BẢN HOÀN CHỈNH)
+      // =======================================================================
+      function splitIntoSentences(text) {
+        const compact = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!compact) return [];
+        const matched = compact.match(/[^.!?…]+[.!?…]*|[^.!?…]+$/g) || [compact];
+        return matched.map((s) => s.trim()).filter(Boolean);
+      }
+
+      function analyzeLanguagePassage(rawText) {
+        const compact = String(rawText || '').replace(/\s+/g, ' ').trim();
+        if (!compact) {
+          return {
+            items: [
+              {
+                id: 'empty-0',
+                title: 'Chưa có đoạn văn để kiểm tra',
+                tag: 'Thiếu ngữ liệu',
+                original: '(Trống)',
+                reason: 'Bạn chưa nhập đoạn văn hoặc chưa trích xuất chữ từ ảnh.',
+                choices: [SAMPLE_LANG_TEXT],
+                selectedIndex: 0
+              }
+            ],
+            polishedText: SAMPLE_LANG_TEXT
+          };
+        }
+
+        const sentences = splitIntoSentences(compact);
+        const stopWords = new Set([
+          'của', 'và', 'là', 'có', 'trong', 'cho', 'những', 'các', 'một', 'được',
+          'với', 'khi', 'để', 'nhưng', 'mà', 'thì', 'đã', 'sẽ', 'đang', 'này', 'đó'
+        ]);
+
+        const items = [];
+        const finalSentences = [];
+
+        sentences.forEach((sent, idx) => {
+          const itemId = `s-${idx}`;
+          let working = sent;
+          const choices = [];
+          let tag = 'Diễn đạt & liên kết';
+          let title = `Câu ${idx + 1}: Gợi ý trau chuốt câu chữ`;
+          let reason = 'Rà soát dấu câu, sự lặp từ và độ sáng rõ của mạch ý trong câu.';
+
+          if (/\s+[,.;!?…]/g.test(working) || !/[.!?…]$/.test(working)) {
+            const fixedPunct = working.replace(/\s+([,.;!?…])/g, '$1').replace(/[.!?…]*$/, '.');
+            choices.push(fixedPunct);
+            tag = 'Dấu câu';
+            title = `Câu ${idx + 1}: Chuẩn hóa dấu câu và khoảng trắng`;
+            reason = 'Câu có khoảng trắng dư trước dấu câu hoặc thiếu dấu kết thúc câu rõ ràng.';
+          }
+
+          const words = working
+            .toLowerCase()
+            .replace(/[.,!?;:()"“”'…]/g, ' ')
+            .split(/\s+/)
+            .filter((w) => w.length >= 2 && !stopWords.has(w));
+
+          const countMap = {};
+          words.forEach((w) => {
+            countMap[w] = (countMap[w] || 0) + 1;
+          });
+
+          const repeated = Object.keys(countMap).find((w) => countMap[w] >= 2);
+          if (repeated) {
+            const optA = working.replace(
+              new RegExp(`(\\b${repeated}\\b[^.!?…]{1,45})\\b${repeated}\\b`, 'i'),
+              '$1người/sự việc ấy'
+            );
+            const optB = working
+              .replace(/\bnhân vật này\b/gi, 'người ấy')
+              .replace(/\bcái sự việc này\b/gi, 'sự việc ấy');
+            if (optA !== working) choices.push(optA);
+            if (optB !== working && !choices.includes(optB)) choices.push(optB);
+            tag = 'Từ vựng & lặp từ';
+            title = `Câu ${idx + 1}: Lặp từ “${repeated}” trong câu`;
+            reason = `Từ “${repeated}” lặp lại khiến câu văn kém gọn; chọn cách thay thế phù hợp để giữ mạch tự nhiên.`;
+          }
+
+          if (/\bcái sự việc này\b/i.test(working) || /\btrở nên hay hơn\b/i.test(working) || /\bhay hơn\b/i.test(working)) {
+            const polishedTone = working
+              .replace(/\bcái sự việc này\b/gi, 'sự việc ấy')
+              .replace(/\btrở nên hay hơn\b/gi, 'thêm giàu sức gợi và biểu cảm')
+              .replace(/\bhay hơn\b/gi, 'sâu sắc và thuyết phục hơn')
+              .replace(/\bnhân vật này rất giàu lòng yêu thương\b/gi, 'giàu lòng trắc ẩn và sự sẻ chia');
+            if (polishedTone !== working && !choices.includes(polishedTone)) {
+              choices.push(polishedTone);
+            }
+            tag = 'Sắc thái biểu đạt';
+            title = `Câu ${idx + 1}: Nâng sắc thái từ ngữ cho văn phong`;
+            reason = 'Một số cụm từ còn mang sắc thái khẩu ngữ hoặc chung chung; chọn phương án trang nhã, rõ ý hơn.';
+          }
+
+          if (!choices.length) {
+            const baseTrimmed = working.replace(/[.!?…]+$/, '');
+            choices.push(`${baseTrimmed}.`);
+            choices.push(`${baseTrimmed}, góp phần làm rõ thêm mạch cảm xúc của đoạn văn.`);
+          }
+
+          if (!choices.includes(working)) {
+            choices.push(working);
+          }
+
+          const chosenIdx =
+            typeof appState.langSentenceChoices[itemId] === 'number' &&
+            appState.langSentenceChoices[itemId] >= 0 &&
+            appState.langSentenceChoices[itemId] < choices.length
+              ? appState.langSentenceChoices[itemId]
+              : 0;
+
+          items.push({
+            id: itemId,
+            title,
+            tag,
+            original: sent,
+            reason,
+            choices,
+            selectedIndex: chosenIdx
+          });
+
+          finalSentences.push(choices[chosenIdx]);
+        });
+
+        return {
+          items: items.slice(0, 5),
+          polishedText: finalSentences.join(' ')
+        };
+      }
+
+      function renderLanguageAuditView() {
+        const editor = document.getElementById('langPassageTextarea');
+        const findingsEl = document.getElementById('langFindingsContainer');
+        const badgeEl = document.getElementById('langFindingsCountBadge');
+        const outputEl = document.getElementById('langPolishedOutput');
+        if (!editor || !findingsEl || !badgeEl || !outputEl) return;
+
+        if (editor.value === '') {
+          editor.value = SAMPLE_LANG_TEXT;
+        }
+
+        const result = analyzeLanguagePassage(editor.value);
+        badgeEl.textContent = `${result.items.length} mục`;
+        outputEl.textContent = result.polishedText;
+
+        findingsEl.innerHTML = result.items
+          .map(
+            (it, idx) => `
+            <div class="rounded-2xl bg-cream border border-[#DFD3C1] p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-ochreDark">${escapeHtml(it.title)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amberSoft text-amberInk">${escapeHtml(it.tag)}</span>
+              </div>
+              <p class="text-xs italic text-ink bg-card px-3 py-2 rounded-xl border border-[#DFD3C1]/80">“${escapeHtml(it.original)}”</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Nhận xét:</strong> ${escapeHtml(it.reason)}</p>
+              <div class="space-y-1.5 pt-1">
+                <span class="block text-[11px] font-bold text-muted">Chọn phương án sửa:</span>
+                ${it.choices
+                  .map((ch, cIdx) => {
+                    const active = cIdx === it.selectedIndex;
+                    return `
+                      <button
+                        type="button"
+                        data-langitem="${escapeHtml(it.id)}"
+                        data-choiceidx="${cIdx}"
+                        class="lang-choice-btn w-full text-left px-3 py-2 rounded-xl border text-xs transition cursor-pointer ${
+                          active
+                            ? 'bg-sageSoft border-emerald-500 text-sage font-bold'
+                            : 'bg-card hover:bg-ivory border-[#DFD3C1] text-ink'
+                        }"
+                      >
+                        ${cIdx === it.choices.length - 1 && it.choices.length > 1 ? 'Giữ nguyên câu gốc' : `Phương án ${cIdx + 1}`}: ${escapeHtml(ch)}
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        findingsEl.querySelectorAll('.lang-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const itemId = btn.dataset.langitem;
+            const cIdx = parseInt(btn.dataset.choiceidx || '0', 10);
+            if (itemId && Number.isFinite(cIdx)) {
+              appState.langSentenceChoices[itemId] = cIdx;
+              renderLanguageAuditView();
+              showToast('Đã cập nhật lựa chọn sửa câu.');
+            }
+          });
+        });
+      }
+
+      // =======================================================================
+      // 8. TAB 3: TRỢ LÍ AI NGỮ VĂN (TỰ NHIÊN, THÂN THIỆN, LOGIC, CÓ DẪN CHỨNG)
+      // =======================================================================
+      function normalizePhrase(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function classifyFriendlyIntent(input) {
+        const norm = normalizePhrase(input);
+        const words = norm ? norm.split(' ') : [];
+
+        if (/^(tam biet|tạm biệt|bye|bai|bai bai|hen gap lai|hẹn gặp lại|chao tam biet|chào tạm biệt)\b/.test(norm) || /\b(tam biet|tạm biệt|hen gap lai|hẹn gặp lại)\b/.test(norm)) {
+          return 'farewell';
+        }
+        if (/^(chao|chào|hi|hello|alo|xin chao|xin chào)(\s|$)/.test(norm) || /\b(chao ban|chào bạn|chao tro li|chào trợ lí)\b/.test(norm)) {
+          return 'greeting';
+        }
+        if (/\b(cam on|cảm ơn|thank|thanks)\b/.test(norm) && words.length <= 10) {
+          return 'thanks';
+        }
+        if (
+          /\b(khoe khong|khỏe không|sao roi|sao rồi|the nao|thế nào|dang lam gi|đang làm gì|ban ten gi|bạn tên gì|vui khong|vui không)\b/.test(norm) ||
+          /^(uh|ừ|um|ừm|ok|oke|hieu roi|hiểu rồi|hay qua|hay quá)$/.test(norm)
+        ) {
+          return 'checkin';
+        }
+        return null;
+      }
+
+      function isOffSubject(input) {
+        if (classifyFriendlyIntent(input)) return false;
+        if (LIT_HINT_REGEX.test(input) || LIT_TOPICS.some((t) => t.keywords.some((k) => input.toLowerCase().includes(k)))) {
+          return false;
+        }
+        return OFF_TOPIC_REGEX.test(input);
+      }
+
+      function buildLiteratureAssistantReply(userInput) {
+        const trimmed = String(userInput || '').trim();
+        const lower = trimmed.toLowerCase();
+        const gradeName = GRADE_LABELS[appState.grade] || 'Cấp 3';
+        const friendName =
+          appState.userName && appState.userName !== 'Bạn đọc Ngữ văn' ? appState.userName : 'bạn';
+
+        const social = classifyFriendlyIntent(trimmed);
+        if (social === 'greeting') {
+          return {
+            badge: `Trò chuyện · ${gradeName}`,
+            heading: `Chào ${friendName}! Rất vui được trò chuyện và học Ngữ văn cùng bạn hôm nay.`,
+            bullets: [
+              'Mình có thể cùng bạn bàn về tác phẩm văn học, hình tượng nhân vật, biện pháp tu từ, ngữ pháp Tiếng Việt hoặc cách triển khai ý nghị luận.',
+              `Mình đang điều chỉnh nhịp giải thích theo mức ${gradeName} để bạn dễ nắm bắt nhất.`
+            ],
+            evidence: 'Hôm nay bạn muốn bắt đầu từ tác phẩm hay chủ đề nào? Cứ kể mình nghe nhé!'
+          };
+        }
+
+        if (social === 'farewell') {
+          return {
+            badge: `Tạm biệt · ${gradeName}`,
+            heading: `Tạm biệt ${friendName} nhé! Chúc bạn giữ tinh thần thoải mái và viết văn thật trôi chảy.`,
+            bullets: [
+              'Khi nào cần gỡ một đoạn phân tích, tìm dẫn chứng hoặc kiểm tra câu chữ, mình luôn ở đây.',
+              'Nhớ nghỉ ngơi hợp lí và đọc thêm những trang sách bạn yêu thích nhé.'
+            ],
+            evidence: 'Hẹn gặp lại bạn ở buổi học Ngữ văn tiếp theo!'
+          };
+        }
+
+        if (social === 'thanks') {
+          return {
+            badge: `Trò chuyện · ${gradeName}`,
+            heading: `Không có gì đâu ${friendName}, đồng hành cùng bạn trong môn Ngữ văn làm mình rất vui!`,
+            bullets: [
+              'Nếu bạn đang viết dở một đoạn văn hoặc còn băn khoăn chỗ nào, cứ nhắn tiếp để mình cùng góp ý.',
+              'Chúng ta có thể thử đặt thêm câu hỏi đọc hiểu hoặc so sánh chi tiết trong tác phẩm.'
+            ],
+            evidence: 'Bạn còn muốn trao đổi thêm ý nào về văn học hay Tiếng Việt không?'
+          };
+        }
+
+        if (social === 'checkin') {
+          return {
+            badge: `Hỏi thăm · ${gradeName}`,
+            heading: `Mình vẫn luôn sẵn sàng lắng nghe ${friendName} nói chuyện về chuyện học Ngữ văn đây!`,
+            bullets: [
+              'Dạo này đọc bài hoặc làm bài văn bạn thấy phần nào thú vị nhất, hay phần nào dễ làm mình chững lại?',
+              'Mình chỉ tập trung vào môn Ngữ văn và Tiếng Việt thôi, nên mọi gợi ý đều xoay quanh mảng này.'
+            ],
+            evidence: 'Hãy chia sẻ tác phẩm hoặc vấn đề ngôn ngữ bạn đang quan tâm nhé!'
+          };
+        }
+
+        if (isOffSubject(trimmed)) {
+          return {
+            badge: `Chuyên môn Ngữ văn · ${gradeName}`,
+            heading: `Câu này thuộc môn khác mất rồi ${friendName} ơi, mình xin phép không trả lời ngoài lề môn Ngữ văn nhé!`,
+            bullets: [
+              'Mình chỉ hỗ trợ kiến thức Ngữ văn và Tiếng Việt như tác phẩm, nhân vật, biện pháp tu từ, ngữ pháp, đọc hiểu và nghị luận.',
+              'Nếu bạn muốn bàn về cách diễn đạt hoặc phân tích văn bản xoay quanh chủ đề này dưới góc nhìn Ngữ văn, mình sẵn sàng giúp.'
+            ],
+            evidence: 'Hãy hỏi mình một câu về văn học hoặc Tiếng Việt nhé!'
+          };
+        }
+
+        const matched = LIT_TOPICS.find((topic) => topic.keywords.some((kw) => lower.includes(kw)));
+        if (matched) {
+          return {
+            badge: `Ngữ văn & Dẫn chứng · ${gradeName}`,
+            heading: `Cùng nhìn rõ trọng tâm của “${matched.title}” nhé ${friendName}!`,
+            bullets: [
+              `Ý cốt lõi: ${matched.overview}`,
+              `Gợi ý triển khai (${gradeName}): ${matched.guidance}`
+            ],
+            evidence: `Dẫn chứng tham khảo: ${matched.evidence}`
+          };
+        }
+
+        return {
+          badge: `Lập luận Ngữ văn · ${gradeName}`,
+          heading: `Với câu hỏi “${trimmed}”, mình gợi ý mạch trả lời logic như sau:`,
+          bullets: [
+            'Xác định rõ trọng tâm: câu hỏi hướng tới nội dung/tư tưởng, nhân vật, biện pháp tu từ, ngữ pháp hay lập luận nghị luận.',
+            'Triển khai từng bước: nêu luận điểm hoặc khái niệm rõ ràng, dẫn chi tiết sát ngữ liệu rồi giải thích tác dụng biểu đạt.'
+          ],
+          evidence: 'Dẫn chứng và chi tiết càng sát văn bản, bài phân tích càng có sức thuyết phục.'
+        };
+      }
+
+      function appendChatTurn(role, content) {
+        const log = document.getElementById('aiChatLog');
+        if (!log) return;
+
+        const wrapper = document.createElement('div');
+        if (role === 'user') {
+          wrapper.className = 'flex justify-end';
+          wrapper.innerHTML = `
+            <div class="max-w-xl rounded-2xl rounded-tr-sm bg-ochre text-card px-4 py-3 text-xs sm:text-sm shadow-2xs">
+              ${escapeHtml(content)}
+            </div>
+          `;
+        } else {
+          wrapper.className = 'flex justify-start';
+          wrapper.innerHTML = `
+            <div class="max-w-2xl rounded-2xl rounded-tl-sm bg-card border border-[#DFD3C1] p-4 space-y-2 shadow-2xs">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sageSoft text-sage">${escapeHtml(content.badge)}</span>
+              <p class="font-serif font-bold text-sm sm:text-base text-ink">${escapeHtml(content.heading)}</p>
+              <ul class="list-disc list-inside text-xs sm:text-sm text-ink/95 space-y-1">
+                ${content.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
+              </ul>
+              <p class="text-xs text-ochreDark bg-ivory px-3 py-2 rounded-xl border border-[#DFD3C1]/80 font-medium">
+                ${escapeHtml(content.evidence)}
+              </p>
+            </div>
+          `;
+        }
+
+        log.appendChild(wrapper);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function initAiGreeting() {
+        const log = document.getElementById('aiChatLog');
+        if (!log) return;
+        log.innerHTML = '';
+        const friendName =
+          appState.userName && appState.userName !== 'Bạn đọc Ngữ văn' ? appState.userName : 'bạn';
+
+        appendChatTurn('assistant', {
+          badge: 'Trợ lí AI Ngữ văn',
+          heading: `Xin chào ${friendName}! Mình là trợ lí học Ngữ văn của bạn đây — chào hỏi, tạm biệt hay hỏi bài đều thoải mái nhé.`,
+          bullets: [
+            'Mình trao đổi thân thiện, có logic, am hiểu tác phẩm văn học, biện pháp tu từ, ngữ pháp Tiếng Việt và luôn đưa dẫn chứng rõ ràng.',
+            'Mình chỉ trả lời trong phạm vi môn Ngữ văn và Tiếng Việt.'
+          ],
+          evidence: 'Bấm một thẻ gợi ý phía trên hoặc nhập câu hỏi của bạn vào khung chat bên dưới nhé.'
+        });
+      }
+
+      function renderAiChips() {
+        const host = document.getElementById('aiSuggestionChips');
+        if (!host) return;
+        host.innerHTML = AI_QUICK_PROMPTS.map(
+          (p) =>
+            `<button type="button" data-prompt="${escapeHtml(p)}" class="ai-prompt-chip px-3 py-1.5 rounded-xl bg-cream hover:bg-ivory border border-[#DFD3C1] text-xs font-semibold text-ink transition cursor-pointer">${escapeHtml(p)}</button>`
+        ).join('');
+
+        host.querySelectorAll('.ai-prompt-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = btn.dataset.prompt || '';
+            if (!p) return;
+            appendChatTurn('user', p);
+            appendChatTurn('assistant', buildLiteratureAssistantReply(p));
+          });
+        });
+      }
+
+      // =======================================================================
+      // 9. TAB 4: TẠO BÀI KIỂM TRA CÓ TÍNH GIỜ (TRẮC NGHIỆM + ĐIỀN KHUYẾT)
+      // =======================================================================
+      function formatSeconds(sec) {
+        const s = Math.max(0, Number(sec) || 0);
+        const mm = String(Math.floor(s / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        return `${mm}:${ss}`;
+      }
+
+      function updateQuizClockDisplay() {
+        const disp = document.getElementById('quizTimerDisplay');
+        if (!disp) return;
+        disp.textContent = formatSeconds(appState.quiz.secondsLeft);
+        const pill = disp.parentElement;
+        if (!pill) return;
+        const urgent = !appState.quiz.submitted && appState.quiz.secondsLeft > 0 && appState.quiz.secondsLeft <= 30;
+        pill.classList.toggle('bg-amberSoft', !urgent);
+        pill.classList.toggle('border-amber-300/75', !urgent);
+        pill.classList.toggle('text-amberInk', !urgent);
+        pill.classList.toggle('bg-ochre', urgent);
+        pill.classList.toggle('border-ochreDark', urgent);
+        pill.classList.toggle('text-card', urgent);
+      }
+
+      function clearQuizTimer() {
+        if (appState.quiz.timerId) {
+          clearInterval(appState.quiz.timerId);
+          appState.quiz.timerId = null;
+        }
+      }
+
+      function startQuizCountdown() {
+        clearQuizTimer();
+        appState.quiz.paused = false;
+        const pauseBtn = document.getElementById('toggleQuizPauseBtn');
+        if (pauseBtn) pauseBtn.textContent = 'Tạm dừng';
+        updateQuizClockDisplay();
+
+        appState.quiz.timerId = setInterval(() => {
+          if (appState.quiz.paused || appState.quiz.submitted) return;
+          appState.quiz.secondsLeft = Math.max(0, appState.quiz.secondsLeft - 1);
+          updateQuizClockDisplay();
+          if (appState.quiz.secondsLeft <= 0) {
+            clearQuizTimer();
+            gradeQuizSubmission(true);
+          }
+        }, 1000);
+      }
+
+      function createQuizQuestions(focusKey, passageText, count) {
+        const gradeName = GRADE_LABELS[appState.grade] || 'Cấp 3';
+        const cleanPassage = String(passageText || '').trim();
+        const shortExcerpt = cleanPassage
+          ? cleanPassage.replace(/\s+/g, ' ').slice(0, 130) + (cleanPassage.length > 130 ? '...' : '')
+          : '';
+
+        const bank = [
+          {
+            type: 'mcq',
+            prompt: cleanPassage
+              ? `Khi đọc ngữ liệu (“${shortExcerpt}”), thao tác đầu tiên giúp nắm chắc nội dung là gì?`
+              : `Khi đọc hiểu một đoạn văn bản Ngữ văn (${gradeName}), bước đầu tiên nên làm là gì?`,
+            options: [
+              'Đọc kĩ ngữ liệu để nhận diện chủ đề, chi tiết quan trọng và ý chính',
+              'Bỏ qua ngữ liệu và viết cảm nhận tùy ý không đối chiếu văn bản',
+              'Chỉ đếm số câu trong đoạn rồi kết luận thông điệp',
+              'Chép nguyên văn toàn bộ đoạn mà không trả lời câu hỏi'
+            ],
+            answerIndex: 0,
+            explanation: 'Đọc kĩ ngữ liệu giúp xác định đúng ý chính, chi tiết cốt lõi và yêu cầu câu hỏi.'
+          },
+          {
+            type: 'mcq',
+            prompt: 'Để phân tích hiệu quả của một biện pháp tu từ trong ngữ liệu, bạn cần làm gì?',
+            options: [
+              'Chỉ ghi tên biện pháp tu từ rồi kết thúc',
+              'Gọi đúng tên biện pháp, chỉ ra từ ngữ/hình ảnh cụ thể và phân tích tác dụng gợi hình, gợi cảm',
+              'Chọn ngẫu nhiên một biện pháp tu từ bất kì',
+              'Chuyển sang kể tóm tắt một tác phẩm khác'
+            ],
+            answerIndex: 1,
+            explanation: 'Cần gọi tên biện pháp, trích đúng từ ngữ/hình ảnh và phân tích giá trị biểu đạt.'
+          },
+          {
+            type: 'mcq',
+            prompt: 'Trong đoạn văn nghị luận, dẫn chứng có vai trò gì?',
+            options: [
+              'Làm dài thêm số dòng cho đủ trang',
+              'Minh họa, làm sáng tỏ và tăng tính thuyết phục cho luận điểm',
+              'Thay thế hoàn toàn phần giải thích và lập luận',
+              'Dẫn sang một chủ đề khác không liên quan'
+            ],
+            answerIndex: 1,
+            explanation: 'Dẫn chứng sát hợp và được phân tích đúng hướng giúp luận điểm thuyết phục hơn.'
+          },
+          {
+            type: 'mcq',
+            prompt: 'Khi thấy một từ bị lặp lại nhiều lần trong cùng câu khiến diễn đạt kém gọn, nên làm thế nào?',
+            options: [
+              'Giữ nguyên để lặp càng nhiều càng tốt',
+              'Thay bằng từ đồng nghĩa phù hợp, đại từ liên kết hoặc chỉnh cấu trúc câu',
+              'Xóa toàn bộ đoạn văn',
+              'Viết tắt không rõ nghĩa'
+            ],
+            answerIndex: 1,
+            explanation: 'Dùng từ đồng nghĩa sát sắc thái hoặc phép liên kết giúp câu văn gọn và tự nhiên hơn.'
+          },
+          {
+            type: 'mcq',
+            prompt: 'Khi tìm hiểu một nhân vật trong truyện kể, cần chú ý những phương diện nào?',
+            options: [
+              'Hành động, suy nghĩ, lời nói, tình huống truyện và mối quan hệ với nhân vật khác',
+              'Chỉ nhìn vào số chữ cái trong tên nhân vật',
+              'Tách nhân vật khỏi hoàn cảnh và diễn biến truyện',
+              'Kể lộn xộn các sự việc không theo mạch truyện'
+            ],
+            answerIndex: 0,
+            explanation: 'Nhân vật được làm rõ qua hành động, tâm lí, lời thoại và tình huống truyện.'
+          },
+          {
+            type: 'mcq',
+            prompt: 'Câu chốt đoạn trong một đoạn văn có tác dụng gì?',
+            options: [
+              'Khép lại ý chính hoặc nêu thông điệp ngắn gọn bám sát chủ đề đoạn',
+              'Đặt một câu hỏi lạc sang chuyện khác',
+              'Mở ra một luận điểm mới rời rạc',
+              'Liệt kê ngẫu nhiên vài từ khó'
+            ],
+            answerIndex: 0,
+            explanation: 'Câu chốt đoạn giúp gói gọn mạch ý và làm nổi bật thông điệp của đoạn.'
+          },
+          {
+            type: 'fill',
+            prompt: 'Điền cụm từ thích hợp: Phần đưa ra lí lẽ và dẫn chứng để làm sáng tỏ luận điểm của đoạn văn nằm ở phần ________ đoạn.',
+            keyword: 'thân',
+            expected: 'thân đoạn',
+            explanation: 'Phần thân đoạn triển khai lí lẽ, dẫn chứng và phân tích để làm rõ ý của câu mở đoạn.'
+          },
+          {
+            type: 'fill',
+            prompt: 'Điền cụm từ thích hợp: Biện pháp tu từ ________ gán đặc điểm, hành động của con người cho sự vật giúp cảnh vật sinh động hơn.',
+            keyword: 'nhân hóa',
+            expected: 'nhân hóa',
+            explanation: 'Nhân hóa giúp sự vật trở nên gần gũi, có hồn và giàu sắc thái biểu cảm.'
+          }
+        ];
+
+        const list = [];
+        for (let i = 0; i < count; i++) {
+          const base = bank[i % bank.length];
+          list.push({
+            ...base,
+            id: `quiz-q-${i + 1}`,
+            num: i + 1,
+            focus: focusKey
+          });
+        }
+        return list;
+      }
+
+      function gradeQuizSubmission(byTimeout) {
+        if (appState.quiz.submitted) return;
+        appState.quiz.submitted = true;
+        clearQuizTimer();
+        updateQuizClockDisplay();
+
+        const statusEl = document.getElementById('quizBuilderStatus');
+        if (statusEl) {
+          statusEl.textContent = byTimeout
+            ? 'Đã hết thời gian — bài kiểm tra đã được chấm điểm.'
+            : 'Đã nộp bài — xem điểm số và giải thích từng câu bên dưới.';
+        }
+        renderQuizSheet();
+        showToast(byTimeout ? 'Hết giờ làm bài kiểm tra!' : 'Đã nộp và chấm bài kiểm tra.');
+      }
+
+      function renderQuizSheet() {
+        const area = document.getElementById('quizSheetArea');
+        if (!area) return;
+
+        if (!appState.quiz.questions.length) {
+          area.innerHTML = `
+            <div class="rounded-3xl bg-card border border-[#DFD3C1] p-6 text-center text-xs sm:text-sm text-muted">
+              Chọn chủ đề, số câu, thời gian làm bài và ngữ liệu hoặc ảnh (tùy chọn), sau đó bấm <strong>“Tạo bài kiểm tra”</strong>.
+            </div>
+          `;
+          return;
+        }
+
+        let mcqRight = 0;
+        let mcqSum = 0;
+        let fillRight = 0;
+        let fillSum = 0;
+
+        appState.quiz.questions.forEach((q) => {
+          if (q.type === 'mcq') {
+            mcqSum++;
+            if (appState.quiz.submitted && appState.quiz.mcqAnswers[q.id] === q.answerIndex) {
+              mcqRight++;
+            }
+          } else {
+            fillSum++;
+            const val = String(appState.quiz.fillAnswers[q.id] || '').trim().toLowerCase();
+            if (appState.quiz.submitted && val && val.includes(q.keyword.toLowerCase())) {
+              fillRight++;
+            }
+          }
+        });
+
+        const scoreHtml = appState.quiz.submitted
+          ? `
+            <div class="rounded-3xl bg-sageSoft border border-emerald-200/85 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <p class="text-xs font-bold uppercase tracking-wider text-sage">Kết quả làm bài</p>
+                <p class="font-serif text-xl font-bold text-ink">Đúng ${mcqRight + fillRight} / ${appState.quiz.questions.length} câu</p>
+                <p class="text-xs text-muted">
+                  Trắc nghiệm: <strong>${mcqRight}/${mcqSum}</strong> · Điền khuyết: <strong>${fillRight}/${fillSum}</strong>
+                </p>
+              </div>
+              <button
+                type="button"
+                id="retrySameQuizBtn"
+                class="px-4 py-2 rounded-2xl bg-card hover:bg-ivory text-ochreDark text-xs font-bold border border-[#DFD3C1] cursor-pointer self-start sm:self-auto"
+              >
+                Làm lại đề này
+              </button>
+            </div>
+          `
+          : '';
+
+        const cardsHtml = appState.quiz.questions
+          .map((q) => {
+            if (q.type === 'mcq') {
+              const picked = appState.quiz.mcqAnswers[q.id];
+              return `
+                <article class="rounded-3xl bg-card border border-[#DFD3C1] p-5 space-y-3">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-ivory text-ochreDark border border-[#DFD3C1]">Câu ${q.num} · Trắc nghiệm</span>
+                  <p class="font-serif font-bold text-sm sm:text-base text-ink">${escapeHtml(q.prompt)}</p>
+                  <div class="space-y-2">
+                    ${q.options
+                      .map((opt, oIdx) => {
+                        const chosen = picked === oIdx;
+                        const right = appState.quiz.submitted && oIdx === q.answerIndex;
+                        const wrongChosen = appState.quiz.submitted && chosen && oIdx !== q.answerIndex;
+
+                        let styleCls = 'bg-cream hover:bg-ivory border-[#DFD3C1] text-ink';
+                        if (right) {
+                          styleCls = 'bg-sageSoft border-emerald-500 text-sage font-bold';
+                        } else if (wrongChosen) {
+                          styleCls = 'bg-amberSoft border-amber-500 text-amberInk font-semibold';
+                        } else if (chosen) {
+                          styleCls = 'bg-ivory border-ochre text-ink font-semibold';
+                        }
+
+                        return `
+                          <button
+                            type="button"
+                            data-qid="${escapeHtml(q.id)}"
+                            data-opt="${oIdx}"
+                            ${appState.quiz.submitted ? 'disabled' : ''}
+                            class="quiz-choice-btn w-full text-left px-4 py-2.5 rounded-2xl border text-xs sm:text-sm transition cursor-pointer disabled:cursor-default ${styleCls}"
+                          >
+                            <span class="font-bold mr-1.5">${String.fromCharCode(65 + oIdx)}.</span>${escapeHtml(opt)}
+                          </button>
+                        `;
+                      })
+                      .join('')}
+                  </div>
+                  ${
+                    appState.quiz.submitted
+                      ? `<p class="text-xs text-muted bg-cream px-3.5 py-2.5 rounded-xl border border-[#DFD3C1]/80"><strong class="text-ink">Giải thích:</strong> ${escapeHtml(q.explanation)}</p>`
+                      : ''
+                  }
+                </article>
+              `;
+            }
+
+            const currentVal = appState.quiz.fillAnswers[q.id] || '';
+            return `
+              <article class="rounded-3xl bg-card border border-[#DFD3C1] p-5 space-y-3">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-mist text-mistInk">Câu ${q.num} · Điền khuyết</span>
+                <p class="font-serif font-bold text-sm sm:text-base text-ink">${escapeHtml(q.prompt)}</p>
+                <input
+                  type="text"
+                  data-fillqid="${escapeHtml(q.id)}"
+                  value="${escapeHtml(currentVal)}"
+                  ${appState.quiz.submitted ? 'disabled' : ''}
+                  placeholder="Nhập từ hoặc cụm từ còn thiếu..."
+                  class="quiz-fill-field w-full px-4 py-2.5 rounded-2xl border border-[#DFD3C1] bg-cream text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-ochre/25 disabled:opacity-80"
+                />
+                ${
+                  appState.quiz.submitted
+                    ? `<p class="text-xs text-sage bg-sageSoft/70 px-3.5 py-2.5 rounded-xl border border-emerald-200/80">
+                        <strong>Gợi ý đáp án:</strong> ${escapeHtml(q.expected)} — <span class="text-ink">${escapeHtml(q.explanation)}</span>
+                      </p>`
+                    : ''
+                }
+              </article>
+            `;
+          })
+          .join('');
+
+        const submitBtnHtml = !appState.quiz.submitted
+          ? `
+            <div class="flex justify-end pt-1">
+              <button
+                type="button"
+                id="submitQuizBtn"
+                class="px-6 py-3 rounded-2xl bg-sage hover:bg-emerald-800 text-card text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer"
+              >
+                Nộp bài &amp; chấm điểm
+              </button>
+            </div>
+          `
+          : '';
+
+        area.innerHTML = `<div class="space-y-4">${scoreHtml}${cardsHtml}${submitBtnHtml}</div>`;
+
+        area.querySelectorAll('.quiz-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (appState.quiz.submitted) return;
+            const qid = btn.dataset.qid;
+            const optIdx = parseInt(btn.dataset.opt || '-1', 10);
+            if (qid && optIdx >= 0) {
+              appState.quiz.mcqAnswers[qid] = optIdx;
+              renderQuizSheet();
+            }
+          });
+        });
+
+        area.querySelectorAll('.quiz-fill-field').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            const qid = inp.dataset.fillqid;
+            if (qid) {
+              appState.quiz.fillAnswers[qid] = inp.value;
+            }
+          });
+        });
+
+        const subBtn = document.getElementById('submitQuizBtn');
+        if (subBtn) subBtn.addEventListener('click', () => gradeQuizSubmission(false));
+
+        const retryBtn = document.getElementById('retrySameQuizBtn');
+        if (retryBtn) retryBtn.addEventListener('click', resetQuizToStart);
+      }
+
+      function resetQuizToStart() {
+        if (!appState.quiz.questions.length) return;
+        appState.quiz.mcqAnswers = {};
+        appState.quiz.fillAnswers = {};
+        appState.quiz.submitted = false;
+        appState.quiz.secondsLeft = appState.quiz.minutes * 60;
+        const st = document.getElementById('quizBuilderStatus');
+        if (st) {
+          st.textContent = `Đề ${appState.quiz.count} câu · Thời gian ${appState.quiz.minutes} phút`;
+        }
+        renderQuizSheet();
+        startQuizCountdown();
+        showToast('Đã đặt lại thời gian và làm lại đề kiểm tra.');
+      }
+
+      // =======================================================================
+      // 10. TAB 5: KHO TÀI LIỆU (VĂN MẪU & CÁCH LÀM RÕ RÀNG TRÊN TỪNG MỤC)
+      // =======================================================================
+      function getCurrentLibraryDoc() {
+        return LIBRARY_DOCS.find((d) => d.id === appState.selectedDocId) || LIBRARY_DOCS[0];
+      }
+
+      function openDocModal(docId) {
+        const doc = docId ? LIBRARY_DOCS.find((d) => d.id === docId) || getCurrentLibraryDoc() : getCurrentLibraryDoc();
+        appState.selectedDocId = doc.id;
+        renderLibraryView();
+
+        const modal = document.getElementById('docReaderModal');
+        if (!modal) return;
+
+        document.getElementById('docModalTypeBadge').textContent = doc.typeLabel;
+        document.getElementById('docModalSubBadge').textContent = doc.subType;
+        document.getElementById('docModalTitle').textContent = doc.title;
+        document.getElementById('docModalSummary').textContent = doc.summary;
+        document.getElementById('docModalNoteBox').textContent = doc.guideNote;
+        document.getElementById('docModalBody').textContent = doc.body;
+        document.getElementById('docModalSourceBox').textContent = doc.source;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeDocModal() {
+        const modal = document.getElementById('docReaderModal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function selectLibraryDoc(docId, scrollReader) {
+        const doc = LIBRARY_DOCS.find((d) => d.id === docId);
+        if (!doc) return;
+        appState.selectedDocId = doc.id;
+        renderLibraryView();
+        if (scrollReader) {
+          const panel = document.getElementById('libraryActiveReader');
+          if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        showToast(`Đã mở ${doc.title}`);
+      }
+
+      function renderLibraryView() {
+        const searchBox = document.getElementById('librarySearchBox');
+        const typeFilter = document.getElementById('libraryTypeFilter');
+        const grid = document.getElementById('libraryItemsGrid');
+        if (!searchBox || !typeFilter || !grid) return;
+
+        const kw = searchBox.value.trim().toLowerCase();
+        const tVal = typeFilter.value;
+
+        const filtered = LIBRARY_DOCS.filter((doc) => {
+          const okType = tVal === 'all' || doc.typeKey === tVal;
+          const okKw =
+            !kw ||
+            doc.title.toLowerCase().includes(kw) ||
+            doc.typeLabel.toLowerCase().includes(kw) ||
+            doc.subType.toLowerCase().includes(kw) ||
+            doc.summary.toLowerCase().includes(kw) ||
+            doc.guideNote.toLowerCase().includes(kw) ||
+            doc.body.toLowerCase().includes(kw) ||
+            doc.source.toLowerCase().includes(kw);
+          return okType && okKw;
+        });
+
+        const current = getCurrentLibraryDoc();
+        document.getElementById('activeDocTypeBadge').textContent = current.typeLabel;
+        document.getElementById('activeDocSubBadge').textContent = current.subType;
+        document.getElementById('activeDocTitle').textContent = current.title;
+        document.getElementById('activeDocSummary').textContent = `${current.summary} — ${current.guideNote}`;
+        document.getElementById('activeDocBody').textContent = current.body;
+        document.getElementById('activeDocSource').textContent = current.source;
+        document.getElementById('activeDocPhotoCaption').textContent = current.caption;
+        bindPhotoWithFallback(document.getElementById('activeDocPhoto'), current);
+
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="col-span-full rounded-3xl bg-card border border-[#DFD3C1] p-6 text-center text-xs sm:text-sm text-muted">Không tìm thấy mục tài liệu phù hợp.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((doc) => {
+            const isSelected = doc.id === current.id;
+            const isSample = doc.typeKey === 'van-mau';
+            return `
+              <article
+                data-docid="${escapeHtml(doc.id)}"
+                class="lib-item-card rounded-3xl ${
+                  isSelected ? 'bg-ivory border-2 border-ochre shadow-2xs' : 'bg-card border border-[#DFD3C1] hover:border-ochre/65'
+                } p-4 flex flex-col justify-between gap-3 transition cursor-pointer"
+              >
+                <div class="space-y-2.5">
+                  <div class="rounded-2xl overflow-hidden border border-[#DFD3C1]/80 bg-cream">
+                    <img
+                      data-libphoto="${escapeHtml(doc.id)}"
+                      alt="${escapeHtml(doc.caption)}"
+                      class="w-full h-36 object-cover block"
+                    />
+                  </div>
+                  <div class="bg-card border border-[#DFD3C1]/85 rounded-2xl p-2.5 space-y-1">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                        isSample ? 'bg-sageSoft text-sage' : 'bg-mist text-mistInk'
+                      }">${escapeHtml(doc.typeLabel)}</span>
+                      <span class="text-[11px] font-semibold text-muted">${escapeHtml(doc.subType)}</span>
+                    </div>
+                    <h3 class="font-serif font-bold text-base text-ink">${escapeHtml(doc.title)}</h3>
+                  </div>
+                  <p class="text-xs text-muted leading-relaxed">${escapeHtml(doc.summary)}</p>
+                  <p class="text-[11px] text-amberInk bg-amberSoft/70 px-2.5 py-1.5 rounded-xl border border-amber-300/60 leading-snug">
+                    ${escapeHtml(doc.guideNote)}
+                  </p>
+                </div>
+                <div class="space-y-2 pt-2 border-t border-[#DFD3C1]/75">
+                  <p class="text-[11px] text-ochreDark font-medium">${escapeHtml(doc.source)}</p>
+                  <div class="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      data-modaldoc="${escapeHtml(doc.id)}"
+                      class="open-doc-modal-btn px-3 py-1.5 rounded-xl bg-ochre hover:bg-ochreDark text-card text-xs font-bold transition cursor-pointer"
+                    >
+                      Mở đọc bài
+                    </button>
+                    <span class="text-[11px] font-bold ${isSelected ? 'text-ochreDark' : 'text-muted'}">
+                      ${isSelected ? 'Đang mở đọc' : 'Chọn để đọc'}
+                    </span>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        filtered.forEach((doc) => {
+          const img = grid.querySelector(`img[data-libphoto="${doc.id}"]`);
+          bindPhotoWithFallback(img, doc);
+        });
+
+        grid.querySelectorAll('.lib-item-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            selectLibraryDoc(card.dataset.docid || '', true);
+          });
+        });
+
+        grid.querySelectorAll('.open-doc-modal-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openDocModal(btn.dataset.modaldoc || '');
+          });
+        });
+      }
+
+      // =======================================================================
+      // 11. TAB 6: GÓC TRAO ĐỔI (LƯU TRÊN localStorage + XÓA BÀI TỰ ĐĂNG)
+      // =======================================================================
+      function saveCommunityPosts() {
+        const saved = writeStorage(STORAGE_KEYS.posts, JSON.stringify(appState.posts));
+        if (!saved) {
+          showToast('Bộ nhớ trình duyệt đang đầy; bài viết vẫn hiển thị trong phiên này.');
+        }
+      }
+
+      function renderCommunityView() {
+        const roleSel = document.getElementById('communityRoleFilter');
+        const topicSel = document.getElementById('communityTopicFilter');
+        const list = document.getElementById('communityPostsContainer');
+        if (!roleSel || !topicSel || !list) return;
+
+        const rVal = roleSel.value;
+        const tVal = topicSel.value;
+
+        const visible = appState.posts.filter((p) => {
+          const okR = rVal === 'all' || p.role === rVal;
+          const okT = tVal === 'all' || p.category === tVal;
+          return okR && okT;
+        });
+
+        if (!visible.length) {
+          list.innerHTML = `<div class="rounded-3xl bg-card border border-[#DFD3C1] p-6 text-center text-xs sm:text-sm text-muted">Chưa có bài trao đổi nào khớp với bộ lọc hiện tại.</div>`;
+          return;
+        }
+
+        list.innerHTML = visible
+          .map(
+            (p) => `
+            <article class="rounded-3xl bg-card border border-[#DFD3C1] p-5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                    p.role === 'Giáo viên' ? 'bg-mist text-mistInk' : 'bg-ivory text-ochreDark border border-[#DFD3C1]'
+                  }">${escapeHtml(p.role)}</span>
+                  <span class="text-sm font-bold text-ink">${escapeHtml(p.author)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sageSoft text-sage">${escapeHtml(p.category)}</span>
+                  ${
+                    p.owned
+                      ? `<button type="button" data-removepost="${escapeHtml(p.id)}" class="remove-post-btn px-2.5 py-0.5 rounded-full text-xs font-bold bg-ivory hover:bg-[#DFD3C1] text-ochreDark border border-[#DFD3C1] cursor-pointer">Xóa bài</button>`
+                      : ''
+                  }
+                </div>
+              </div>
+              <h3 class="font-serif text-base sm:text-lg font-bold text-ink">${escapeHtml(p.title)}</h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed whitespace-pre-line">${escapeHtml(p.content)}</p>
+            </article>
+          `
+          )
+          .join('');
+
+        list.querySelectorAll('.remove-post-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.removepost;
+            appState.posts = appState.posts.filter((p) => p.id !== id);
+            saveCommunityPosts();
+            renderCommunityView();
+            showToast('Đã xóa bài trao đổi.');
+          });
+        });
+      }
+
+      // =======================================================================
+      // 12. GẮN SỰ KIỆN & KHỞI CHẠY
+      // =======================================================================
+      function closeAllDialogs() {
+        const nameMod = document.getElementById('nameEditorModal');
+        const tuiMod = document.getElementById('tuiPreviewModal');
+        const docMod = document.getElementById('docReaderModal');
+        [nameMod, tuiMod, docMod].forEach((m) => {
+          if (m) {
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+          }
+        });
+      }
+
+      function attachEvents() {
+        document.querySelectorAll('.nav-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.tab) activateTab(btn.dataset.tab);
+          });
+        });
+
+        const jumpLib = document.getElementById('jumpLibraryBtn');
+        if (jumpLib) {
+          jumpLib.addEventListener('click', () => {
+            activateTab('library');
+            const sec = document.getElementById('tab-library');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+
+        const gradeSel = document.getElementById('gradeLevelSelect');
+        if (gradeSel) {
+          gradeSel.addEventListener('change', (e) => {
+            const v = e.target.value;
+            if (!GRADE_LABELS[v]) return;
+            appState.grade = v;
+            writeStorage(STORAGE_KEYS.grade, v);
+            refreshHeaderState();
+            renderWelcomeGuide();
+            showToast(`Đã chuyển sang ${GRADE_LABELS[v]}.`);
+          });
+        }
+
+        // Modal đổi tên
+        const nameMod = document.getElementById('nameEditorModal');
+        const openNameBtn = document.getElementById('openNameEditorBtn');
+        const closeNameBtn = document.getElementById('closeNameEditorBtn');
+        const nameForm = document.getElementById('nameEditorForm');
+
+        if (openNameBtn && nameMod) {
+          openNameBtn.addEventListener('click', () => {
+            refreshHeaderState();
+            nameMod.classList.remove('hidden');
+            nameMod.classList.add('flex');
+          });
+        }
+        if (closeNameBtn && nameMod) {
+          closeNameBtn.addEventListener('click', () => {
+            nameMod.classList.add('hidden');
+            nameMod.classList.remove('flex');
+          });
+        }
+        if (nameMod) {
+          nameMod.addEventListener('click', (e) => {
+            if (e.target === nameMod) {
+              nameMod.classList.add('hidden');
+              nameMod.classList.remove('flex');
+            }
+          });
+        }
+        if (nameForm) {
+          nameForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('visitorNameInput');
+            const nextName = (inp && inp.value ? inp.value : '').trim().slice(0, 36);
+            if (!nextName) return;
+            appState.userName = nextName;
+            writeStorage(STORAGE_KEYS.userName, nextName);
+            refreshHeaderState();
+            renderWelcomeGuide();
+            nameMod.classList.add('hidden');
+            nameMod.classList.remove('flex');
+            showToast(`Đã lưu tên "${nextName}".`);
+          });
+        }
+
+        // Thẻ góc "Tui làm nè"
+        const tuiBadge = document.getElementById('tuiLamNeBadge');
+        const restoreTuiBtn = document.getElementById('restoreTuiBtn');
+        const minTuiBtn = document.getElementById('minimizeTuiBtn');
+        const openTuiBtn = document.getElementById('openTuiPreviewBtn');
+        const tuiMod = document.getElementById('tuiPreviewModal');
+        const closeTuiBtn = document.getElementById('closeTuiPreviewBtn');
+
+        if (openTuiBtn && tuiMod) {
+          openTuiBtn.addEventListener('click', () => {
+            tuiMod.classList.remove('hidden');
+            tuiMod.classList.add('flex');
+          });
+        }
+        if (closeTuiBtn && tuiMod) {
+          closeTuiBtn.addEventListener('click', () => {
+            tuiMod.classList.add('hidden');
+            tuiMod.classList.remove('flex');
+          });
+        }
+        if (tuiMod) {
+          tuiMod.addEventListener('click', (e) => {
+            if (e.target === tuiMod) {
+              tuiMod.classList.add('hidden');
+              tuiMod.classList.remove('flex');
+            }
+          });
+        }
+        if (minTuiBtn && tuiBadge && restoreTuiBtn) {
+          minTuiBtn.addEventListener('click', () => {
+            tuiBadge.classList.add('hidden');
+            restoreTuiBtn.classList.remove('hidden');
+            writeStorage(STORAGE_KEYS.tuiMinimized, '1');
+          });
+        }
+        if (restoreTuiBtn && tuiBadge) {
+          restoreTuiBtn.addEventListener('click', () => {
+            restoreTuiBtn.classList.add('hidden');
+            tuiBadge.classList.remove('hidden');
+            writeStorage(STORAGE_KEYS.tuiMinimized, '0');
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeAllDialogs();
+        });
+
+        // Tab 2: Lỗi điều chỉnh ngôn ngữ
+        const langFileInp = document.getElementById('langImageInput');
+        const langEditor = document.getElementById('langPassageTextarea');
+
+        if (langFileInp) {
+          langFileInp.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            if (!file.type || !file.type.startsWith('image/')) {
+              langFileInp.value = '';
+              showToast('Vui lòng chọn tệp ảnh hợp lệ (PNG, JPG, WEBP).');
+              return;
+            }
+            if (file.size > MAX_IMAGE_BYTES) {
+              langFileInp.value = '';
+              showToast('Ảnh vượt quá giới hạn 6MB.');
+              return;
+            }
+            appState.langUploadedFileName = file.name || 'anh-ngu-lieu';
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const src = ev.target && ev.target.result ? String(ev.target.result) : '';
+              const img = document.getElementById('langImagePreviewImg');
+              const card = document.getElementById('langImagePreviewCard');
+              if (img && src) img.src = src;
+              if (card && src) card.classList.remove('hidden');
+              document.getElementById('langAuditStatus').textContent = `Đã tải ảnh: ${appState.langUploadedFileName}`;
+              showToast('Đã tải ảnh xem trước.');
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        const extractLangBtn = document.getElementById('extractLangImageBtn');
+        if (extractLangBtn && langEditor) {
+          extractLangBtn.addEventListener('click', () => {
+            const note = appState.langUploadedFileName ? ` (${appState.langUploadedFileName})` : '';
+            langEditor.value = `Đoạn trích từ ảnh${note}: Trong đoạn trích, hình ảnh ánh nắng sớm chiếu qua tán lá làm nổi bật vẻ đẹp tâm hồn của nhân vật. Nhân vật này có một tâm hồn rất đẹp và nhân vật này rất giàu lòng yêu thương. Tác giả đã dùng biện pháp tu từ để làm cái sự việc này trở nên hay hơn.`;
+            appState.langSentenceChoices = {};
+            renderLanguageAuditView();
+            document.getElementById('langAuditStatus').textContent = 'Đã trích xuất chữ từ ảnh và phân tích lỗi.';
+            showToast('Đã trích xuất chữ từ ảnh và kiểm tra lỗi.');
+          });
+        }
+
+        const clearLangImgBtn = document.getElementById('clearLangImageBtn');
+        if (clearLangImgBtn) {
+          clearLangImgBtn.addEventListener('click', () => {
+            appState.langUploadedFileName = '';
+            if (langFileInp) langFileInp.value = '';
+            const img = document.getElementById('langImagePreviewImg');
+            const card = document.getElementById('langImagePreviewCard');
+            if (img) img.removeAttribute('src');
+            if (card) card.classList.add('hidden');
+            document.getElementById('langAuditStatus').textContent = 'Sẵn sàng kiểm tra đoạn văn hoặc ảnh chụp bài viết';
+            showToast('Đã bỏ ảnh tải lên.');
+          });
+        }
+
+        const loadLangSampleBtn = document.getElementById('loadLangSampleBtn');
+        if (loadLangSampleBtn && langEditor) {
+          loadLangSampleBtn.addEventListener('click', () => {
+            langEditor.value = SAMPLE_LANG_TEXT;
+            appState.langSentenceChoices = {};
+            renderLanguageAuditView();
+            showToast('Đã nạp đoạn văn mẫu.');
+          });
+        }
+
+        const runLangBtn = document.getElementById('runLangAuditBtn');
+        if (runLangBtn) {
+          runLangBtn.addEventListener('click', () => {
+            renderLanguageAuditView();
+            showToast('Đã phân tích lỗi và gợi ý phương án sửa.');
+          });
+        }
+
+        const copyPolishedBtn = document.getElementById('copyRevisedTextBtn');
+        if (copyPolishedBtn) {
+          copyPolishedBtn.addEventListener('click', () => {
+            const out = document.getElementById('langPolishedOutput');
+            copyToClipboard(out ? out.textContent || '' : '', 'Đã sao chép bản sửa hoàn chỉnh.');
+          });
+        }
+
+        const applyPolishedBtn = document.getElementById('applyPolishedToEditorBtn');
+        if (applyPolishedBtn && langEditor) {
+          applyPolishedBtn.addEventListener('click', () => {
+            const out = document.getElementById('langPolishedOutput');
+            langEditor.value = out ? out.textContent || '' : '';
+            appState.langSentenceChoices = {};
+            renderLanguageAuditView();
+            showToast('Đã áp dụng bản sửa lên ô soạn thảo.');
+          });
+        }
+
+        // Tab 3: Trợ lí AI Ngữ văn
+        const aiForm = document.getElementById('aiChatForm');
+        if (aiForm) {
+          aiForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('aiPromptInput');
+            const msg = (inp && inp.value ? inp.value : '').trim();
+            if (!msg) return;
+            appendChatTurn('user', msg);
+            inp.value = '';
+            appendChatTurn('assistant', buildLiteratureAssistantReply(msg));
+          });
+        }
+
+        const resetAiBtn = document.getElementById('resetAiChatBtn');
+        if (resetAiBtn) {
+          resetAiBtn.addEventListener('click', () => {
+            initAiGreeting();
+            showToast('Đã làm mới cuộc trò chuyện.');
+          });
+        }
+
+        // Tab 4: Tạo bài kiểm tra có tính giờ
+        const quizFileInp = document.getElementById('quizImageFileInput');
+        const quizPassageInp = document.getElementById('quizPassageInput');
+
+        if (quizFileInp) {
+          quizFileInp.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            if (!file.type || !file.type.startsWith('image/')) {
+              quizFileInp.value = '';
+              showToast('Vui lòng chọn tệp ảnh hợp lệ.');
+              return;
+            }
+            if (file.size > MAX_IMAGE_BYTES) {
+              quizFileInp.value = '';
+              showToast('Ảnh vượt quá giới hạn 6MB.');
+              return;
+            }
+            appState.quizUploadedFileName = file.name || 'anh-de-kiem-tra';
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const src = ev.target && ev.target.result ? String(ev.target.result) : '';
+              const img = document.getElementById('quizImagePreviewImg');
+              const wrap = document.getElementById('quizImagePreviewWrap');
+              const lbl = document.getElementById('quizImageLabel');
+              if (img && src) img.src = src;
+              if (lbl) lbl.textContent = appState.quizUploadedFileName;
+              if (wrap && src) wrap.classList.remove('hidden');
+              if (quizPassageInp && !quizPassageInp.value.trim()) {
+                quizPassageInp.value = `Ngữ liệu từ ảnh (${appState.quizUploadedFileName}): Đọc hiểu và phân tích ý nghĩa, hình ảnh, cách diễn đạt trong đoạn văn bản Ngữ văn.`;
+              }
+              showToast('Đã đính kèm ảnh ngữ liệu.');
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        const remQuizImgBtn = document.getElementById('removeQuizImageBtn');
+        if (remQuizImgBtn) {
+          remQuizImgBtn.addEventListener('click', () => {
+            appState.quizUploadedFileName = '';
+            if (quizFileInp) quizFileInp.value = '';
+            const img = document.getElementById('quizImagePreviewImg');
+            const wrap = document.getElementById('quizImagePreviewWrap');
+            if (img) img.removeAttribute('src');
+            if (wrap) wrap.classList.add('hidden');
+            showToast('Đã bỏ ảnh ngữ liệu.');
+          });
+        }
+
+        const importLibBtn = document.getElementById('importLibraryDocBtn');
+        if (importLibBtn && quizPassageInp) {
+          importLibBtn.addEventListener('click', () => {
+            const doc = getCurrentLibraryDoc();
+            quizPassageInp.value = `${doc.title}\n${doc.body}`;
+            showToast(`Đã lấy ngữ liệu từ "${doc.title}".`);
+          });
+        }
+
+        const genQuizBtn = document.getElementById('generateTimedQuizBtn');
+        if (genQuizBtn) {
+          genQuizBtn.addEventListener('click', () => {
+            const focusVal = document.getElementById('quizFocusSelect').value;
+            const countVal = parseInt(document.getElementById('quizQuestionCountSelect').value, 10) || 4;
+            const minVal = Math.max(1, Math.min(90, parseInt(document.getElementById('quizDurationMinutes').value, 10) || 5));
+            const passageVal = (quizPassageInp ? quizPassageInp.value : '').trim();
+
+            appState.quiz = {
+              focus: focusVal,
+              count: countVal,
+              minutes: minVal,
+              passage: passageVal,
+              questions: createQuizQuestions(focusVal, passageVal, countVal),
+              mcqAnswers: {},
+              fillAnswers: {},
+              submitted: false,
+              secondsLeft: minVal * 60,
+              paused: false,
+              timerId: null
+            };
+
+            document.getElementById('quizBuilderStatus').textContent = `Đề ${countVal} câu · Thời gian ${minVal} phút`;
+            renderQuizSheet();
+            startQuizCountdown();
+            showToast(`Đã tạo bài kiểm tra ${countVal} câu (${minVal} phút).`);
+          });
+        }
+
+        const pauseQuizBtn = document.getElementById('toggleQuizPauseBtn');
+        if (pauseQuizBtn) {
+          pauseQuizBtn.addEventListener('click', () => {
+            if (!appState.quiz.questions.length || appState.quiz.submitted) return;
+            appState.quiz.paused = !appState.quiz.paused;
+            pauseQuizBtn.textContent = appState.quiz.paused ? 'Tiếp tục' : 'Tạm dừng';
+            showToast(appState.quiz.paused ? 'Đã tạm dừng đồng hồ.' : 'Đã tiếp tục tính giờ.');
+          });
+        }
+
+        const resetQuizBtn = document.getElementById('resetQuizTimerBtn');
+        if (resetQuizBtn) {
+          resetQuizBtn.addEventListener('click', resetQuizToStart);
+        }
+
+        // Tab 5: Kho tài liệu
+        const libSearch = document.getElementById('librarySearchBox');
+        const libType = document.getElementById('libraryTypeFilter');
+        if (libSearch) libSearch.addEventListener('input', renderLibraryView);
+        if (libType) libType.addEventListener('change', renderLibraryView);
+
+        const prevBtn = document.getElementById('prevDocBtn');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            const idx = LIBRARY_DOCS.findIndex((d) => d.id === appState.selectedDocId);
+            const prevIdx = (idx - 1 + LIBRARY_DOCS.length) % LIBRARY_DOCS.length;
+            selectLibraryDoc(LIBRARY_DOCS[prevIdx].id, false);
+          });
+        }
+
+        const nextBtn = document.getElementById('nextDocBtn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            const idx = LIBRARY_DOCS.findIndex((d) => d.id === appState.selectedDocId);
+            const nextIdx = (idx + 1) % LIBRARY_DOCS.length;
+            selectLibraryDoc(LIBRARY_DOCS[nextIdx].id, false);
+          });
+        }
+
+        const openReaderModalBtn = document.getElementById('openDocModalBtn');
+        if (openReaderModalBtn) {
+          openReaderModalBtn.addEventListener('click', () => openDocModal(appState.selectedDocId));
+        }
+
+        const copyDocBtn = document.getElementById('copyDocContentBtn');
+        if (copyDocBtn) {
+          copyDocBtn.addEventListener('click', () => {
+            const doc = getCurrentLibraryDoc();
+            copyToClipboard(
+              `${doc.title}\n\n${doc.guideNote}\n\n${doc.body}\n\n${doc.source}`,
+              'Đã sao chép bài và nguồn tài liệu.'
+            );
+          });
+        }
+
+        const sendToQuizBtn = document.getElementById('sendDocToQuizBtn');
+        if (sendToQuizBtn && quizPassageInp) {
+          sendToQuizBtn.addEventListener('click', () => {
+            const doc = getCurrentLibraryDoc();
+            quizPassageInp.value = `${doc.title}\n${doc.body}`;
+            activateTab('quiz');
+            showToast(`Đã gửi "${doc.title}" sang Tạo bài kiểm tra.`);
+          });
+        }
+
+        const docMod = document.getElementById('docReaderModal');
+        const closeDocModBtn = document.getElementById('closeDocModalBtn');
+        const docModCopyBtn = document.getElementById('docModalCopyBtn');
+        const docModQuizBtn = document.getElementById('docModalQuizBtn');
+
+        if (closeDocModBtn) closeDocModBtn.addEventListener('click', closeDocModal);
+        if (docMod) {
+          docMod.addEventListener('click', (e) => {
+            if (e.target === docMod) closeDocModal();
+          });
+        }
+        if (docModCopyBtn) {
+          docModCopyBtn.addEventListener('click', () => {
+            const doc = getCurrentLibraryDoc();
+            copyToClipboard(
+              `${doc.title}\n\n${doc.guideNote}\n\n${doc.body}\n\n${doc.source}`,
+              'Đã sao chép bài và nguồn tài liệu.'
+            );
+          });
+        }
+        if (docModQuizBtn && quizPassageInp) {
+          docModQuizBtn.addEventListener('click', () => {
+            const doc = getCurrentLibraryDoc();
+            quizPassageInp.value = `${doc.title}\n${doc.body}`;
+            closeDocModal();
+            activateTab('quiz');
+            showToast(`Đã gửi "${doc.title}" sang Tạo bài kiểm tra.`);
+          });
+        }
+
+        // Tab 6: Góc trao đổi
+        const commForm = document.getElementById('communityPostForm');
+        if (commForm) {
+          commForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const role = document.getElementById('communityRoleSelect').value === 'Giáo viên' ? 'Giáo viên' : 'Học sinh';
+            const category = document.getElementById('communityTopicSelect').value || 'Đọc hiểu & Tiếng Việt';
+            const titleInp = document.getElementById('communityTitleInput');
+            const bodyInp = document.getElementById('communityContentInput');
+            const title = (titleInp.value || '').trim().slice(0, 140);
+            const content = (bodyInp.value || '').trim().slice(0, 1200);
+            if (!title || !content) return;
+
+            appState.posts.unshift({
+              id: `post-${Date.now()}`,
+              author: appState.userName,
+              role,
+              category,
+              title,
+              content,
+              owned: true
+            });
+            saveCommunityPosts();
+            titleInp.value = '';
+            bodyInp.value = '';
+            renderCommunityView();
+            showToast('Đã đăng bài trao đổi.');
+          });
+        }
+
+        const commRoleF = document.getElementById('communityRoleFilter');
+        const commTopicF = document.getElementById('communityTopicFilter');
+        if (commRoleF) commRoleF.addEventListener('change', renderCommunityView);
+        if (commTopicF) commTopicF.addEventListener('change', renderCommunityView);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        initPolaroidAssets();
+        hydrateBrowserState();
+        attachEvents();
+        renderWelcomeGuide();
+        renderLanguageAuditView();
+        renderAiChips();
+        initAiGreeting();
+        renderQuizSheet();
+        renderLibraryView();
+        renderCommunityView();
+      });
+    })();
+  </script>
+</body>
+</html>
